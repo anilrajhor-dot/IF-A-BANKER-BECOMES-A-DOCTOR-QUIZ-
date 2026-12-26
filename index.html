@@ -423,7 +423,7 @@ Object.assign(S.en,{
  hubT:"Start Learning",lmT:"1. Choose how you want to learn",
  lm_rx:"Prescription Mode – Learn and Understand",lm_rxd:"Answer, see right or wrong at once, then read the logic.",
  lm_ch:"Challenge Mode – Test Your Knowledge",lm_chd:"No explanations while you answer. Score, analysis and review of mistakes at the end. Timer optional.",
- lm_dx:"Doctor's Diagnosis Mode – Apply Knowledge",lm_dxd:n=>n+" case and framework questions from the book: read the symptoms, diagnose, then see the prescription.",
+ lm_dx:"Doctor's Diagnosis Mode – Apply Knowledge",lm_dxd:n=>n+" questions on stories, case studies and frameworks from the book. Think it through, then see the answer and the book’s reasoning.",
  qT:"2. Choose your quiz",q5:["Short quiz","5 questions · about 3 minutes"],q10:["Short quiz","10 questions · about 6 minutes"],qCh:["By chapter","Choose chapter 1 to 35 · 3 questions"],qFull:["Full test","35 questions, one from every chapter · about 20 minutes"],qAll:["All questions","All 105 questions · about 60 minutes"],
  tmrBtn:on=>"⏱ Timer: "+(on?"ON":"OFF")+" · 45 seconds per question (tap to change)",
  lvl:"Questions are not labelled Beginner, Intermediate or Advanced, because the book gives no such levels. Start with short quizzes and move to the full test.",
@@ -435,7 +435,7 @@ Object.assign(S.en,{
  dbTrend:d=>d==null?"Accuracy trend appears after 4 quizzes.":d>0?"▲ Accuracy up "+d+" points against your earlier quizzes":d<0?"▼ Accuracy down "+(-d)+" points against your earlier quizzes":"▬ Accuracy steady against your earlier quizzes",
  dbBest:p=>"Personal best: "+p+"%",dbChart:"Accuracy by chapter (grey bar = not attempted)",dbStrong:"Strong chapters (80%+)",dbNeed:"Chapters needing improvement (below 60%)",dbNone:"Not enough attempts yet",dbHist:"Recent quizzes",dbBadges:"Achievements",
  bd:{b25:"25 answers",b50:"50 answers",b100:"100 answers",b250:"250 answers",s3:"3-day streak",s7:"7-day streak",s30:"30-day streak",perf:"Perfect score",m10:"10 chapters mastered",c35:"All 35 chapters completed"},
- lmName:{rx:"Prescription",ch:"Challenge",dx:"Diagnosis"},dxHint:"Case: read the symptoms, then diagnose.",dxAns:"Prescription (correct answer)",dxWhy:"Diagnosis (reasoning)",okMark:"✓ Correct",yourMark:"✗ Your answer",
+ lmName:{rx:"Prescription",ch:"Challenge",dx:"Diagnosis"},dxHint:"App prompt (not book text): think it through before you answer.",dxAns:"Correct answer",dxWhy:"Reasoning from the book",okMark:"✓ Correct",yourMark:"✗ Your answer",
  an:(a,c,w,u)=>"Attempted "+a+" · Correct "+c+" · Incorrect "+w+(u?" · Unanswered "+u:""),complete:"Status: Completed ✓",
  scShare:"📲 Share scorecard",scDl:"⬇ Download scorecard",scPrn:"🖨 Print scorecard",scT:"QUIZ SCORECARD",scBook:"Book",scQuiz:"Quiz",scAtt:"Attempted",scCor:"Correct",scDate:"Date",scShareT:(s,n,u)=>"My scorecard: "+s+"/"+n+" in the free quiz on “If a Banker Becomes a Doctor”."+(u?" Try it: "+u:""),
  fbT:"Feedback",fbType:"What would you like to send?",fbT1:"Incorrect question or answer",fbT2:"Suggestion",fbT3:"Technical issue",fbT4:"My learning experience",fbQ:"Question ID (optional)",fbMsg:"Your message (please do not include personal data)",fbMake:"Create message",fbShare:"📲 Share message",fbCopy:"Copy",fbNote:"Nothing is sent from this app. The message is created here and you send it yourself.",fbCopied:"Copied. Please send it to the developer.",fbEmpty:"Please write a short message first.",fbHead:"Book Quiz feedback",
@@ -452,7 +452,7 @@ Object.assign(S.hi,{
  hubT:"सीखना शुरू करें",lmT:"1. चुनें कि आप कैसे सीखना चाहते हैं",
  lm_rx:"नुस्खा मोड – सीखें और समझें",lm_rxd:"उत्तर दें, तुरंत सही या ग़लत देखें, फिर तर्क पढ़ें।",
  lm_ch:"चुनौती मोड – अपना ज्ञान परखें",lm_chd:"उत्तर देते समय कोई व्याख्या नहीं। अंत में अंक, विश्लेषण और ग़लतियों की समीक्षा। टाइमर वैकल्पिक।",
- lm_dx:"डॉक्टर का निदान मोड – ज्ञान लागू करें",lm_dxd:n=>"पुस्तक के "+n+" केस और ढाँचे वाले प्रश्न: लक्षण पढ़ें, निदान करें, फिर नुस्खा देखें।",
+ lm_dx:"डॉक्टर का निदान मोड – ज्ञान लागू करें",lm_dxd:n=>"पुस्तक की कहानियों, केस स्टडी और ढाँचों पर "+n+" प्रश्न। पहले स्वयं सोचें, फिर उत्तर और पुस्तक का तर्क देखें।",
  qT:"2. अपना क्विज़ चुनें",q5:["छोटा क्विज़","5 प्रश्न · लगभग 3 मिनट"],q10:["छोटा क्विज़","10 प्रश्न · लगभग 6 मिनट"],qCh:["अध्याय के अनुसार","अध्याय 1 से 35 चुनें · 3 प्रश्न"],qFull:["पूर्ण परीक्षा","35 प्रश्न, हर अध्याय से एक · लगभग 20 मिनट"],qAll:["सभी प्रश्न","सभी 105 प्रश्न · लगभग 60 मिनट"],
  tmrBtn:on=>"⏱ टाइमर: "+(on?"चालू":"बंद")+" · प्रति प्रश्न 45 सेकंड (बदलने के लिए दबाएँ)",
  lvl:"प्रश्नों को आरंभिक, मध्यम या उन्नत नहीं कहा गया है, क्योंकि पुस्तक में ऐसे स्तर नहीं हैं। छोटे क्विज़ से शुरू करें और फिर पूर्ण परीक्षा दें।",
@@ -464,7 +464,7 @@ Object.assign(S.hi,{
  dbTrend:d=>d==null?"सटीकता का रुझान 4 क्विज़ के बाद दिखेगा।":d>0?"▲ पहले के क्विज़ की तुलना में सटीकता "+d+" अंक बढ़ी":d<0?"▼ पहले के क्विज़ की तुलना में सटीकता "+(-d)+" अंक घटी":"▬ पहले के क्विज़ की तुलना में सटीकता स्थिर",
  dbBest:p=>"व्यक्तिगत सर्वश्रेष्ठ: "+p+"%",dbChart:"अध्यायवार सटीकता (धूसर पट्टी = अभी प्रयास नहीं)",dbStrong:"मज़बूत अध्याय (80%+)",dbNeed:"सुधार वाले अध्याय (60% से कम)",dbNone:"अभी पर्याप्त प्रयास नहीं",dbHist:"हाल के क्विज़",dbBadges:"उपलब्धियाँ",
  bd:{b25:"25 उत्तर",b50:"50 उत्तर",b100:"100 उत्तर",b250:"250 उत्तर",s3:"3 दिन की लय",s7:"7 दिन की लय",s30:"30 दिन की लय",perf:"पूर्ण अंक",m10:"10 अध्याय में तीनों सही",c35:"सभी 35 अध्याय पूरे"},
- lmName:{rx:"नुस्खा",ch:"चुनौती",dx:"निदान"},dxHint:"केस: लक्षण पढ़ें, फिर निदान करें।",dxAns:"नुस्खा (सही उत्तर)",dxWhy:"निदान (तर्क)",okMark:"✓ सही",yourMark:"✗ आपका उत्तर",
+ lmName:{rx:"नुस्खा",ch:"चुनौती",dx:"निदान"},dxHint:"ऐप का संकेत (पुस्तक का पाठ नहीं): उत्तर देने से पहले सोचें।",dxAns:"सही उत्तर",dxWhy:"पुस्तक से तर्क",okMark:"✓ सही",yourMark:"✗ आपका उत्तर",
  an:(a,c,w,u)=>"प्रयास "+a+" · सही "+c+" · ग़लत "+w+(u?" · अनुत्तरित "+u:""),complete:"स्थिति: पूर्ण ✓",
  scShare:"📲 स्कोरकार्ड साझा करें",scDl:"⬇ स्कोरकार्ड डाउनलोड करें",scPrn:"🖨 स्कोरकार्ड प्रिंट करें",scT:"क्विज़ स्कोरकार्ड",scBook:"पुस्तक",scQuiz:"क्विज़",scAtt:"प्रयास",scCor:"सही",scDate:"दिनांक",scShareT:(s,n,u)=>"मेरा स्कोरकार्ड: “If a Banker Becomes a Doctor” पर निःशुल्क क्विज़ में "+n+" में से "+s+"।"+(u?" आप भी आज़माएँ: "+u:""),
  fbT:"प्रतिक्रिया",fbType:"आप क्या भेजना चाहते हैं?",fbT1:"ग़लत प्रश्न या उत्तर",fbT2:"सुझाव",fbT3:"तकनीकी समस्या",fbT4:"मेरा सीखने का अनुभव",fbQ:"प्रश्न ID (वैकल्पिक)",fbMsg:"आपका संदेश (कृपया व्यक्तिगत जानकारी न लिखें)",fbMake:"संदेश बनाएँ",fbShare:"📲 संदेश साझा करें",fbCopy:"कॉपी करें",fbNote:"इस ऐप से कुछ भी अपने-आप नहीं भेजा जाता। संदेश यहाँ बनता है और आप उसे स्वयं भेजते हैं।",fbCopied:"कॉपी हो गया। कृपया इसे विकासकर्ता को भेजें।",fbEmpty:"कृपया पहले छोटा-सा संदेश लिखें।",fbHead:"बुक क्विज़ प्रतिक्रिया",
@@ -475,7 +475,7 @@ Object.assign(S.hi,{
  modeName:["त्वरित क्विज़","अध्याय क्विज़","पूर्ण परीक्षा","कमज़ोर क्षेत्र अभ्यास","दैनिक 5 चुनौती","सहेजे प्रश्न","मित्र की चुनौती","सभी प्रश्न","छोटा क्विज़ (5)","पुनरावृत्ति के लिए देय","कमज़ोर विषय की पुनरावृत्ति","डॉक्टर के निदान के केस","पहले पूरे किए गए"],
  back2:"⬅ वापस",saved2:"इसी फ़ोन में सहेजा गया",instOk:"इंस्टॉल हो गया। इसे होम स्क्रीन से खोलें।",iosHint:"iPhone: Share दबाएँ, फिर Add to Home Screen चुनें।"
 });
-const DX_IDS=[16,17,18,24,25,41,68,77,86,94,95];
+const DX_IDS=[16,17,18,25,41,68,77,86,94,95];
 /* Settings: set these when the links exist. */
 const REPORT_URL="";   /* approved public route for question reports (form or issue page) */
 const ORDER_URL="";    /* BlueRose book page: the Order button stays hidden until this is set */
