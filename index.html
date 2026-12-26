@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="light"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="light dark">
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#12293f"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="color-scheme" content="light dark">
 <title>If a Banker Becomes a Doctor – Book Quiz</title>
 <meta name="description" content="Free English and Hindi quiz on the book If a Banker Becomes a Doctor by K. K. Gupta and Anil Sharma.">
 <meta property="og:type" content="website"><meta property="og:title" content="If a Banker Becomes a Doctor – Book Quiz"><meta property="og:description" content="Free English and Hindi quiz on the book by K. K. Gupta and Anil Sharma. No login."><meta property="og:url" content="https://anilrajhor-dot.github.io/IF-A-BANKER-BECOMES-A-DOCTOR-QUIZ-/"><meta property="og:image" content="https://anilrajhor-dot.github.io/IF-A-BANKER-BECOMES-A-DOCTOR-QUIZ-/Banker_Doctor_Quiz_Hero.jpg"><meta property="og:image:width" content="1000"><meta property="og:image:height" content="476"><meta property="og:image:alt" content="Illustration of a senior banker and a young doctor standing together"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://anilrajhor-dot.github.io/IF-A-BANKER-BECOMES-A-DOCTOR-QUIZ-/Banker_Doctor_Quiz_Hero.jpg">
@@ -150,6 +150,21 @@ html.big .heroT h1{font-size:22px}
 .heroT{max-width:156px}.heroTag{font-size:12.5px}
 @media(min-width:520px){.heroT{max-width:46%}.heroTag{font-size:16px}}
 .heroT{max-width:140px}@media(min-width:520px){.heroT{max-width:46%}}
+/* v4 */
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0}
+.tile{border:2px solid var(--line);border-radius:14px;padding:10px;text-align:center}.tile b{display:block;font-size:26px;color:var(--teal)}.tile span{font-size:14px;color:var(--mut)}
+.stats h3{margin:16px 0 6px;font-size:17px}
+.bdg{display:flex;flex-wrap:wrap;gap:8px}.bdg span{border:2px solid var(--line);border-radius:999px;padding:6px 12px;font-size:14px;color:var(--mut)}.bdg span.on{background:var(--gold);border-color:var(--gold);color:#1d1604;font-weight:800}
+.hl{border-top:1px solid var(--line);padding:6px 0;font-size:15px}
+.t3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:8px}.t3 button{min-height:48px;border-radius:12px;border:2px solid var(--teal);background:transparent;color:var(--teal);font-weight:800;cursor:pointer}.t3 button[aria-pressed=true]{background:var(--teal);color:#fff}
+.fbt{display:grid;gap:8px;margin-bottom:10px}.fbt button{min-height:48px;text-align:left;padding:8px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-size:inherit;cursor:pointer}.fbt button[aria-checked=true]{border-color:var(--teal);box-shadow:inset 0 0 0 2px var(--teal);font-weight:700}
+textarea,input[type=text]{width:100%;box-sizing:border-box;font:inherit;padding:10px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.fbo{white-space:pre-wrap;word-break:break-word;border:2px dashed var(--gold);border-radius:10px;padding:10px;font:inherit;font-size:15px}
+.hpl li{margin:8px 0}
+.lmb{background:var(--navy);color:#fff}
+html[data-fs="1"] body{font-size:20px}html[data-fs="1"] .q{font-size:24px}html[data-fs="1"] .opt{font-size:21px;min-height:64px}html[data-fs="1"] .btn{font-size:20px}
+html[data-fs="2"] body{font-size:22px}html[data-fs="2"] .q{font-size:28px}html[data-fs="2"] .opt{font-size:23px;min-height:72px}html[data-fs="2"] .btn{font-size:22px;min-height:62px}html[data-fs="2"] .mode b{font-size:23px}html[data-fs="2"] .mode small,html[data-fs="2"] .pct,html[data-fs="2"] .sm,html[data-fs="2"] .note{font-size:18px}html[data-fs="2"] .pad li,html[data-fs="2"] .rev{font-size:20px}
+.mode[aria-pressed=true]{border-color:var(--gold);box-shadow:inset 0 0 0 3px var(--gold);background:var(--goldbg)}
 </style></head>
 <body>
 <canvas id="conf" aria-hidden="true"></canvas>
@@ -167,6 +182,11 @@ html.big .heroT h1{font-size:22px}
   <div class="heroX"><p class="sub" id="hSub"></p><p class="by" id="hBy"></p><p class="by" id="hPub"></p></div>
  </div>
 
+ <div class="card"><p id="intro" style="margin-top:0"></p>
+  <button class="btn gold block" id="goStart"></button>
+  <button class="btn alt block hide" id="goCont" style="margin-top:10px"></button>
+  <button class="btn alt block hide" id="goInstall" style="margin-top:10px"></button></div>
+
  <div class="card ban hide" id="chBan"><h2 id="chT"></h2><p id="chTxt"></p><button class="btn gold block" id="chGo"></button></div>
 
  <div class="card dcard">
@@ -177,19 +197,33 @@ html.big .heroT h1{font-size:22px}
   <button class="btn gold block" id="dGo"></button>
  </div>
 
- <div class="modes" id="modes"></div>
+ <div class="card stats"><h2 id="dbT"></h2>
+  <div class="tiles" id="tiles"></div>
+  <p class="sm" id="dbProg"></p><div class="pg" style="height:14px"><i id="dbBar" style="width:0"></i></div>
+  <p class="sm" id="dbTrend"></p><p class="sm"><b id="dbBest"></b></p>
+  <h3 id="dbChartT"></h3><div id="dbChart"></div>
+  <h3 id="dbStrongT"></h3><div class="weak" id="dbStrong"></div>
+  <h3 id="dbNeedT"></h3><div class="weak" id="dbNeed"></div>
+  <h3 id="hT"></h3><div id="hist"></div><p class="sm" id="hN"></p>
+  <h3 id="dbHistT"></h3><div id="dbHist"></div>
+  <h3 id="dbBadgesT"></h3><div class="bdg" id="dbBadges"></div>
+ </div>
+
+ <div class="card"><button class="btn alt block" id="goRev"></button></div>
 
  <div class="card"><h2 id="jTitle"></h2><div class="path" id="path" aria-label="Chapters"></div><p class="pct" id="jNote"></p>
   <div class="t2"><button class="btn alt" id="bdgBtn"></button><button class="btn alt" id="gallBtn"></button></div></div>
 
- <div class="card stats"><h2 id="hT"></h2><div id="hist"></div><p class="sm" id="hN"></p></div>
-
  <div class="card">
-  <label class="tog"><input type="checkbox" id="big"><span id="lBig"></span></label>
+  <p class="sm" id="fsT" style="margin-top:0"></p><div class="t3" id="fsRow"></div>
   <label class="tog"><input type="checkbox" id="tmr"><span id="lTmr"></span></label>
   <label class="tog"><input type="checkbox" id="auto"><span id="lAuto"></span></label>
   <p class="pct" id="nVoice"></p>
  </div>
+
+ <div class="card"><h2 id="abT"></h2><div id="abL"></div></div>
+
+ <div class="card"><div class="t2"><button class="btn alt" id="hpBtn"></button><button class="btn alt" id="fbBtn"></button></div></div>
 
  <div class="card"><h2 id="bkT"></h2><p id="bkTxt" class="sm"></p>
   <div class="t2"><button class="btn alt" id="bkOrder"></button><button class="btn alt" id="bkVideo"></button></div><p class="note" id="bkNote"></p></div>
@@ -197,14 +231,34 @@ html.big .heroT h1{font-size:22px}
  <button class="btn red block" id="exitHome"></button>
 </section>
 
+<section id="hub" class="hide"><div class="card"><h2 id="hubT"></h2><h3 id="lmT"></h3><div class="modes" id="lmList"></div>
+ <h3 id="qT"></h3><div class="modes" id="qList"></div>
+ <button class="btn alt block" id="tmrBtn" style="margin-top:10px"></button><p class="note" id="lvl"></p>
+ <div style="margin-top:12px"><button class="btn red block" id="hubBack"></button></div></div></section>
+
+<section id="rev" class="hide"><div class="card"><h2 id="rvT"></h2><div class="modes" id="rvList"></div><p class="note" id="rvMsg" role="status"></p>
+ <div class="t2" style="margin-top:12px"><button class="btn alt" id="rvClear"></button><button class="btn red" id="rvReset"></button></div>
+ <div style="margin-top:12px"><button class="btn red block" id="rvBack"></button></div></div></section>
+
+<section id="fbk" class="hide"><div class="card"><h2 id="fbTT"></h2><p class="sm" id="fbTypeL"></p><div class="fbt" id="fbTypes" role="radiogroup"></div>
+ <label for="fbQ" id="fbQL"></label><input id="fbQ" type="text" maxlength="12" inputmode="numeric">
+ <label for="fbMsg" id="fbML"></label><textarea id="fbMsg" rows="4" maxlength="600"></textarea>
+ <button class="btn gold block" id="fbMake" style="margin-top:10px"></button>
+ <pre class="fbo hide" id="fbOut"></pre>
+ <div class="row hide" id="fbRow"><button class="btn" id="fbShare"></button><button class="btn alt" id="fbCopy"></button></div>
+ <p class="note" id="fbNote"></p><p class="note" id="fbMsgS" role="status"></p>
+ <div style="margin-top:12px"><button class="btn red block" id="fbBack"></button></div></div></section>
+
+<section id="help" class="hide"><div class="card"><h2 id="hpT"></h2><ol id="hpL" class="hpl"></ol><div style="margin-top:12px"><button class="btn red block" id="hpBack"></button></div></div></section>
+
 <section id="pick" class="hide"><div class="card"><h2 id="pTitle"></h2><p class="sm" id="pNote"></p><div class="gal" id="gal"></div><div style="margin-top:12px"><button class="btn red block" id="pBack"></button></div></div></section>
 
 <section id="play" class="hide">
  <div class="card">
-  <div class="qbar"><span class="badge" id="qCh"></span><span class="tm hide" id="tm"></span><span class="cnt" id="qNo"></span></div>
+  <div class="qbar"><span class="badge" id="qCh"></span><span class="badge lmb" id="qLm"></span><span class="tm hide" id="tm"></span><span class="cnt" id="qNo"></span></div>
   <div class="pg" aria-hidden="true"><i id="pbar"></i><svg viewBox="0 0 300 18" preserveAspectRatio="none"><path d="M0 9 H60 L68 9 L74 2 L82 16 L90 9 H150 L158 9 L164 2 L172 16 L180 9 H240 L248 9 L254 2 L262 16 L270 9 H300"/></svg></div>
   <p class="pct" id="pctTxt" role="status" aria-live="polite"></p>
-  <div class="q" id="qt" tabindex="-1"></div>
+  <p class="note hide" id="dxH"></p><div class="q" id="qt" tabindex="-1"></div>
   <div class="opts" id="opts" role="radiogroup"></div>
   <div class="tools"><button class="btn alt" id="ll"></button><button class="btn alt" id="bm"></button></div>
   <div class="row" style="margin-top:12px">
@@ -226,8 +280,10 @@ html.big .heroT h1{font-size:22px}
   <div class="grade" id="grade"></div>
   <p class="pct" style="text-align:center" id="endPct"></p>
   <p class="pct" style="text-align:center" id="cmp"></p>
+  <p class="pct" style="text-align:center" id="anl"></p><p class="pct" style="text-align:center" id="cmpl"></p>
   <h2 id="wkT"></h2><div class="weak" id="weak"></div>
  </div>
+ <div class="card"><div class="row"><button class="btn gold" id="scShare"></button><button class="btn alt" id="scDl"></button></div><div class="row" style="margin-top:10px"><button class="btn alt" id="scPrn"></button></div></div>
  <div class="card">
   <label for="pname" id="lName"></label><input id="pname" type="text" maxlength="40" autocomplete="name">
   <p class="pct" id="cNote"></p>
@@ -360,6 +416,66 @@ hi:{
  cScore:(s,n,p,g)=>"अंक: "+s+" / "+n+" ("+p+"%)  ·  श्रेणी: "+g,cMode:m=>"प्रकार: "+m,cCh:c=>"शामिल अध्याय: "+c,cDate:(d,id)=>"दिनांक: "+d+"  ·  प्रमाणपत्र क्रमांक: "+id,
  cDis:"निःशुल्क शिक्षण क्विज़। यह प्रमाणपत्र कोई व्यावसायिक या शैक्षणिक योग्यता नहीं है।",cQR:"क्विज़ खेलने के लिए स्कैन करें",cName:"आपका नाम",seal:["उपलब्धि","भागीदारी"],sealT:"पुस्तक क्विज़",
  modeName:["त्वरित क्विज़","अध्याय क्विज़","पूर्ण परीक्षा","कमज़ोर क्षेत्र अभ्यास","दैनिक 5 चुनौती","सहेजे प्रश्न","मित्र की चुनौती"],bye:"पुस्तक के साथ सीखने के लिए धन्यवाद।",byeB:"फिर शुरू करें",theme:"प्रकाश या अंधेरा थीम बदलें",copied:"सूचना का पाठ कॉपी हो गया। कृपया इसे विकासकर्ता को भेजें।"}};
+/* v4 strings */
+Object.assign(S.en,{
+ intro:"A free quiz to help you revise and apply the lessons of the book. 105 questions from all 35 chapters, in English and Hindi.",
+ start:"▶ Start Learning",cont:"↻ Continue Learning",contS:(m,i,n)=>"Continue: "+m+" · question "+i+" of "+n,contC:c=>"Continue: Chapter "+c,install:"⬇ Install app on this phone",
+ hubT:"Start Learning",lmT:"1. Choose how you want to learn",
+ lm_rx:"Prescription Mode – Learn and Understand",lm_rxd:"Answer, see right or wrong at once, then read the logic.",
+ lm_ch:"Challenge Mode – Test Your Knowledge",lm_chd:"No explanations while you answer. Score, analysis and review of mistakes at the end. Timer optional.",
+ lm_dx:"Doctor's Diagnosis Mode – Apply Knowledge",lm_dxd:n=>n+" case and framework questions from the book: read the symptoms, diagnose, then see the prescription.",
+ qT:"2. Choose your quiz",q5:["Short quiz","5 questions · about 3 minutes"],q10:["Short quiz","10 questions · about 6 minutes"],qCh:["By chapter","Choose chapter 1 to 35 · 3 questions"],qFull:["Full test","35 questions, one from every chapter · about 20 minutes"],qAll:["All questions","All 105 questions · about 60 minutes"],
+ tmrBtn:on=>"⏱ Timer: "+(on?"ON":"OFF")+" · 45 seconds per question (tap to change)",
+ lvl:"Questions are not labelled Beginner, Intermediate or Advanced, because the book gives no such levels. Start with short quizzes and move to the full test.",
+ rvT:"Revision",rvBtn:n=>"🔁 Revision"+(n?" · "+n+" due":""),rvDue:"Due for revision today",rvDueD:"Wrong answers return after 1, 3, 7 and 14 days.",rvWrong:"Incorrectly answered",rvMarked:"Marked for revision",rvWeak:"Weak-topic revision",rvWeakN:c=>c.length?"Weak chapters: "+c.join(", "):"No weak chapter yet. A chapter shows here after 2 or more attempts below 60%.",rvDone:"Previously completed",
+ rvClear:"Clear review history",rvClearQ:"Clear your wrong-answer list and the revision schedule? Your scores and progress stay.",rvReset:"Reset all progress on this phone",rvResetQ:"Erase ALL progress, certificates, saved questions and settings from this phone? This cannot be undone.",rvDid:"Done.",
+ cnt:n=>n+" question"+(n==1?"":"s"),
+ dbT:"Your learning dashboard",dbAtt:"Answers given",dbCor:"Correct",dbAcc:"Accuracy",dbCh:"Chapters done",
+ dbProg:n=>"Overall progress: "+n+" of 105 questions answered correctly at least once",
+ dbTrend:d=>d==null?"Accuracy trend appears after 4 quizzes.":d>0?"▲ Accuracy up "+d+" points against your earlier quizzes":d<0?"▼ Accuracy down "+(-d)+" points against your earlier quizzes":"▬ Accuracy steady against your earlier quizzes",
+ dbBest:p=>"Personal best: "+p+"%",dbChart:"Accuracy by chapter (grey bar = not attempted)",dbStrong:"Strong chapters (80%+)",dbNeed:"Chapters needing improvement (below 60%)",dbNone:"Not enough attempts yet",dbHist:"Recent quizzes",dbBadges:"Achievements",
+ bd:{b25:"25 answers",b50:"50 answers",b100:"100 answers",b250:"250 answers",s3:"3-day streak",s7:"7-day streak",s30:"30-day streak",perf:"Perfect score",m10:"10 chapters mastered",c35:"All 35 chapters completed"},
+ lmName:{rx:"Prescription",ch:"Challenge",dx:"Diagnosis"},dxHint:"Case: read the symptoms, then diagnose.",dxAns:"Prescription (correct answer)",dxWhy:"Diagnosis (reasoning)",okMark:"✓ Correct",yourMark:"✗ Your answer",
+ an:(a,c,w,u)=>"Attempted "+a+" · Correct "+c+" · Incorrect "+w+(u?" · Unanswered "+u:""),complete:"Status: Completed ✓",
+ scShare:"📲 Share scorecard",scDl:"⬇ Download scorecard",scPrn:"🖨 Print scorecard",scT:"QUIZ SCORECARD",scBook:"Book",scQuiz:"Quiz",scAtt:"Attempted",scCor:"Correct",scDate:"Date",scShareT:(s,n,u)=>"My scorecard: "+s+"/"+n+" in the free quiz on “If a Banker Becomes a Doctor”."+(u?" Try it: "+u:""),
+ fbT:"Feedback",fbType:"What would you like to send?",fbT1:"Incorrect question or answer",fbT2:"Suggestion",fbT3:"Technical issue",fbT4:"My learning experience",fbQ:"Question ID (optional)",fbMsg:"Your message (please do not include personal data)",fbMake:"Create message",fbShare:"📲 Share message",fbCopy:"Copy",fbNote:"Nothing is sent from this app. The message is created here and you send it yourself.",fbCopied:"Copied. Please send it to the developer.",fbEmpty:"Please write a short message first.",fbHead:"Book Quiz feedback",
+ hpBtn:"❓ How to use",fbBtn:"✉ Feedback",
+ hpT:"How to use this quiz",hp:["Tap Start Learning, then choose Prescription, Challenge or Doctor's Diagnosis mode.","Pick a quiz: 5 or 10 questions, one chapter, the 35-question full test or all 105 questions.","Select an answer and tap Submit answer. In Challenge mode you see the results at the end.","Wrong answers return for revision after 1, 3, 7 and 14 days. Open Revision to practise them.","Tap ☆ Save to mark a question. The 50:50 button removes two wrong options, once per quiz.","Use A−, A and A+ to change the text size. Switch language any time with EN / हिं.","Your progress, scores and certificates stay on this phone only. Nothing is uploaded.","To install: on Android tap Install app or use the browser menu. On iPhone tap Share, then Add to Home Screen."],
+ abT:"About the authors",abTxt:["K. K. Gupta – Author. Former General Manager, Central Bank of India.","Anil Sharma – Co-author. B.Com, CAIIB. Former General Manager, Central Bank of India.","Published by BlueRose Publishers. These details are from the book cover; the book carries the full author profile."],
+ fs:"Text size",fsL:["A−","A","A+"],
+ modeName:["Quick Quiz","Chapter Quiz","Full Test","Weak-Area Practice","Daily 5 Challenge","Saved Questions","Friend Challenge","All Questions","Short Quiz (5)","Due for Revision","Weak-Topic Revision","Doctor's Diagnosis Cases","Previously Completed"],
+ back2:"⬅ Back",saved2:"Saved on this phone",instOk:"Installed. Open it from your home screen."
+});
+Object.assign(S.hi,{
+ intro:"पुस्तक की सीख को दोहराने और व्यवहार में लाने के लिए एक निःशुल्क क्विज़। सभी 35 अध्यायों से 105 प्रश्न, अंग्रेज़ी और हिन्दी में।",
+ start:"▶ सीखना शुरू करें",cont:"↻ सीखना जारी रखें",contS:(m,i,n)=>"जारी रखें: "+m+" · प्रश्न "+i+" / "+n,contC:c=>"जारी रखें: अध्याय "+c,install:"⬇ इस फ़ोन पर ऐप इंस्टॉल करें",
+ hubT:"सीखना शुरू करें",lmT:"1. चुनें कि आप कैसे सीखना चाहते हैं",
+ lm_rx:"नुस्खा मोड – सीखें और समझें",lm_rxd:"उत्तर दें, तुरंत सही या ग़लत देखें, फिर तर्क पढ़ें।",
+ lm_ch:"चुनौती मोड – अपना ज्ञान परखें",lm_chd:"उत्तर देते समय कोई व्याख्या नहीं। अंत में अंक, विश्लेषण और ग़लतियों की समीक्षा। टाइमर वैकल्पिक।",
+ lm_dx:"डॉक्टर का निदान मोड – ज्ञान लागू करें",lm_dxd:n=>"पुस्तक के "+n+" केस और ढाँचे वाले प्रश्न: लक्षण पढ़ें, निदान करें, फिर नुस्खा देखें।",
+ qT:"2. अपना क्विज़ चुनें",q5:["छोटा क्विज़","5 प्रश्न · लगभग 3 मिनट"],q10:["छोटा क्विज़","10 प्रश्न · लगभग 6 मिनट"],qCh:["अध्याय के अनुसार","अध्याय 1 से 35 चुनें · 3 प्रश्न"],qFull:["पूर्ण परीक्षा","35 प्रश्न, हर अध्याय से एक · लगभग 20 मिनट"],qAll:["सभी प्रश्न","सभी 105 प्रश्न · लगभग 60 मिनट"],
+ tmrBtn:on=>"⏱ टाइमर: "+(on?"चालू":"बंद")+" · प्रति प्रश्न 45 सेकंड (बदलने के लिए दबाएँ)",
+ lvl:"प्रश्नों को आरंभिक, मध्यम या उन्नत नहीं कहा गया है, क्योंकि पुस्तक में ऐसे स्तर नहीं हैं। छोटे क्विज़ से शुरू करें और फिर पूर्ण परीक्षा दें।",
+ rvT:"पुनरावृत्ति",rvBtn:n=>"🔁 पुनरावृत्ति"+(n?" · "+n+" देय":""),rvDue:"आज पुनरावृत्ति के लिए देय",rvDueD:"ग़लत उत्तर 1, 3, 7 और 14 दिन बाद लौटते हैं।",rvWrong:"ग़लत उत्तर दिए गए",rvMarked:"पुनरावृत्ति के लिए चिह्नित",rvWeak:"कमज़ोर विषय की पुनरावृत्ति",rvWeakN:c=>c.length?"कमज़ोर अध्याय: "+c.join(", "):"अभी कोई कमज़ोर अध्याय नहीं। 60% से कम पर 2 या अधिक प्रयास के बाद अध्याय यहाँ दिखेगा।",rvDone:"पहले पूरे किए गए",
+ rvClear:"समीक्षा इतिहास साफ़ करें",rvClearQ:"क्या ग़लत उत्तरों की सूची और पुनरावृत्ति कार्यक्रम साफ़ करें? आपके अंक और प्रगति बने रहेंगे।",rvReset:"इस फ़ोन की सारी प्रगति रीसेट करें",rvResetQ:"क्या इस फ़ोन से सारी प्रगति, प्रमाणपत्र, सहेजे प्रश्न और सेटिंग मिटा दें? इसे वापस नहीं किया जा सकता।",rvDid:"हो गया।",
+ cnt:n=>n+" प्रश्न",
+ dbT:"आपका सीखने का डैशबोर्ड",dbAtt:"दिए गए उत्तर",dbCor:"सही",dbAcc:"सटीकता",dbCh:"पूरे अध्याय",
+ dbProg:n=>"कुल प्रगति: 105 में से "+n+" प्रश्न कम से कम एक बार सही हल किए",
+ dbTrend:d=>d==null?"सटीकता का रुझान 4 क्विज़ के बाद दिखेगा।":d>0?"▲ पहले के क्विज़ की तुलना में सटीकता "+d+" अंक बढ़ी":d<0?"▼ पहले के क्विज़ की तुलना में सटीकता "+(-d)+" अंक घटी":"▬ पहले के क्विज़ की तुलना में सटीकता स्थिर",
+ dbBest:p=>"व्यक्तिगत सर्वश्रेष्ठ: "+p+"%",dbChart:"अध्यायवार सटीकता (धूसर पट्टी = अभी प्रयास नहीं)",dbStrong:"मज़बूत अध्याय (80%+)",dbNeed:"सुधार वाले अध्याय (60% से कम)",dbNone:"अभी पर्याप्त प्रयास नहीं",dbHist:"हाल के क्विज़",dbBadges:"उपलब्धियाँ",
+ bd:{b25:"25 उत्तर",b50:"50 उत्तर",b100:"100 उत्तर",b250:"250 उत्तर",s3:"3 दिन की लय",s7:"7 दिन की लय",s30:"30 दिन की लय",perf:"पूर्ण अंक",m10:"10 अध्याय में तीनों सही",c35:"सभी 35 अध्याय पूरे"},
+ lmName:{rx:"नुस्खा",ch:"चुनौती",dx:"निदान"},dxHint:"केस: लक्षण पढ़ें, फिर निदान करें।",dxAns:"नुस्खा (सही उत्तर)",dxWhy:"निदान (तर्क)",okMark:"✓ सही",yourMark:"✗ आपका उत्तर",
+ an:(a,c,w,u)=>"प्रयास "+a+" · सही "+c+" · ग़लत "+w+(u?" · अनुत्तरित "+u:""),complete:"स्थिति: पूर्ण ✓",
+ scShare:"📲 स्कोरकार्ड साझा करें",scDl:"⬇ स्कोरकार्ड डाउनलोड करें",scPrn:"🖨 स्कोरकार्ड प्रिंट करें",scT:"क्विज़ स्कोरकार्ड",scBook:"पुस्तक",scQuiz:"क्विज़",scAtt:"प्रयास",scCor:"सही",scDate:"दिनांक",scShareT:(s,n,u)=>"मेरा स्कोरकार्ड: “If a Banker Becomes a Doctor” पर निःशुल्क क्विज़ में "+n+" में से "+s+"।"+(u?" आप भी आज़माएँ: "+u:""),
+ fbT:"प्रतिक्रिया",fbType:"आप क्या भेजना चाहते हैं?",fbT1:"ग़लत प्रश्न या उत्तर",fbT2:"सुझाव",fbT3:"तकनीकी समस्या",fbT4:"मेरा सीखने का अनुभव",fbQ:"प्रश्न ID (वैकल्पिक)",fbMsg:"आपका संदेश (कृपया व्यक्तिगत जानकारी न लिखें)",fbMake:"संदेश बनाएँ",fbShare:"📲 संदेश साझा करें",fbCopy:"कॉपी करें",fbNote:"इस ऐप से कुछ भी अपने-आप नहीं भेजा जाता। संदेश यहाँ बनता है और आप उसे स्वयं भेजते हैं।",fbCopied:"कॉपी हो गया। कृपया इसे विकासकर्ता को भेजें।",fbEmpty:"कृपया पहले छोटा-सा संदेश लिखें।",fbHead:"बुक क्विज़ प्रतिक्रिया",
+ hpBtn:"❓ उपयोग कैसे करें",fbBtn:"✉ प्रतिक्रिया",
+ hpT:"इस क्विज़ का उपयोग कैसे करें",hp:["“सीखना शुरू करें” दबाएँ, फिर नुस्खा, चुनौती या डॉक्टर का निदान मोड चुनें।","क्विज़ चुनें: 5 या 10 प्रश्न, एक अध्याय, 35 प्रश्नों की पूर्ण परीक्षा या सभी 105 प्रश्न।","उत्तर चुनकर “उत्तर जमा करें” दबाएँ। चुनौती मोड में परिणाम अंत में दिखते हैं।","ग़लत उत्तर 1, 3, 7 और 14 दिन बाद पुनरावृत्ति के लिए लौटते हैं। अभ्यास के लिए “पुनरावृत्ति” खोलें।","किसी प्रश्न को चिह्नित करने के लिए ☆ सहेजें दबाएँ। 50:50 बटन प्रति क्विज़ एक बार दो ग़लत विकल्प हटाता है।","अक्षर का आकार बदलने के लिए A−, A, A+ का उपयोग करें। EN / हिं से कभी भी भाषा बदलें।","आपकी प्रगति, अंक और प्रमाणपत्र केवल इसी फ़ोन में रहते हैं। कुछ भी अपलोड नहीं होता।","इंस्टॉल करने के लिए: Android पर “ऐप इंस्टॉल करें” या ब्राउज़र मेनू; iPhone पर Share दबाकर “Add to Home Screen” चुनें।"],
+ abT:"लेखकों के बारे में",abTxt:["के. के. गुप्ता – लेखक। पूर्व महाप्रबंधक, सेंट्रल बैंक ऑफ़ इंडिया।","अनिल शर्मा – सह-लेखक। B.Com, CAIIB। पूर्व महाप्रबंधक, सेंट्रल बैंक ऑफ़ इंडिया।","प्रकाशक: ब्लूरोज़ पब्लिशर्स। ये विवरण पुस्तक के आवरण से लिए गए हैं; पूरा लेखक परिचय पुस्तक में है।"],
+ fs:"अक्षर का आकार",fsL:["A−","A","A+"],
+ modeName:["त्वरित क्विज़","अध्याय क्विज़","पूर्ण परीक्षा","कमज़ोर क्षेत्र अभ्यास","दैनिक 5 चुनौती","सहेजे प्रश्न","मित्र की चुनौती","सभी प्रश्न","छोटा क्विज़ (5)","पुनरावृत्ति के लिए देय","कमज़ोर विषय की पुनरावृत्ति","डॉक्टर के निदान के केस","पहले पूरे किए गए"],
+ back2:"⬅ वापस",saved2:"इसी फ़ोन में सहेजा गया",instOk:"इंस्टॉल हो गया। इसे होम स्क्रीन से खोलें।"
+});
+const DX_IDS=[16,17,18,24,25,41,68,77,86,94,95];
 /* Settings: set these when the links exist. */
 const REPORT_URL="";   /* approved public route for question reports (form or issue page) */
 const ORDER_URL="";    /* BlueRose book page: the Order button stays hidden until this is set */
@@ -370,8 +486,9 @@ const COVER=new Image();const coverReady=new Promise(r=>{COVER.onload=r;COVER.on
 let L=0,mode=0,qs=[],i=0,sc=0,answered=0,sel=null,done=false,rows=[],chosenCh=0,rvMode='wrong',llMap={},llUsed=false,tleft=0,tint=null,recorded=false,cur=null,friendScore=null,lastIds=[];
 const $=id=>document.getElementById(id),t=()=>S[L?'hi':'en'];
 const ST={get(k,d){try{const v=localStorage.getItem('bdq_'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('bdq_'+k,JSON.stringify(v))}catch(e){}}};
+let stat=ST.get('stat',{}),lm=ST.get('lm','rx'),sess=ST.get('sess',null),fs=ST.get('fs',ST.get('big',false)?2:0);
 let doneCh=ST.get('chdone',{}),weak=ST.get('weak',[]),mast=ST.get('mast',{}),bm=ST.get('bm',[]),hist=ST.get('hist',[]),daily=ST.get('daily',{}),certs=ST.get('certs',[]);
-const SCREENS=['home','pick','play','end','certs','bye'];
+const SCREENS=['home','pick','play','end','certs','bye','hub','rev','fbk','help'];
 let cfOn=false;function show(id){cfOn=false;try{$('conf').width=0}catch(e){}SCREENS.forEach(x=>$(x).classList.toggle('hide',x!==id));window.scrollTo(0,0)}
 const esc=x=>String(x).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 const liveUrl=()=>LIVE_URL;
@@ -410,12 +527,9 @@ function renderPath(){const s=t();let dc=0,mc=0,cu=0;for(let c=1;c<=35;c++){if(i
 function ui(){const s=t();document.documentElement.lang=L?'hi':'en';
  $('tTitle').textContent=s.title;$('bEN').setAttribute('aria-pressed',!L);$('bHI').setAttribute('aria-pressed',!!L);$('theme').setAttribute('aria-label',s.theme);
  $('heroImg').alt=s.heroAlt;$('hSub').textContent=s.sub;$('hBy').textContent=s.by;$('hPub').textContent=s.pub;$('hTag').textContent=s.tag;
- const wn=weak.length,wm=Math.max(1,Math.round(Math.min(wn,10)*0.6)),bn=bm.length,bmn=Math.max(1,Math.round(Math.min(bn,10)*0.6));
- const mm=[["🩺",s.m1,s.m1d,false,'',1],["📖",s.m2,s.m2d,false,'',2],["📋",s.m3,s.m3d,false,'',3],["💊",s.m4,wn?s.m4d(wn,wm):s.m4d0,!wn,'',4],["⭐",s.m6,bn?s.m6d(bn,bmn):s.m6d0,!bn,' sec',6]];
- $('modes').innerHTML='';mm.forEach(m=>{const b=document.createElement('button');b.className='mode'+m[4];b.disabled=m[3];b.innerHTML='<span class="ico" aria-hidden="true">'+m[0]+'</span><span><b>'+m[1]+'</b><small>'+m[2]+'</small></span>';b.onclick=()=>startMode(m[5]);$('modes').appendChild(b)});
- renderDaily();renderPath();renderHist();
+ renderDaily();renderPath();renderHist();renderHome();
  $('pTitle').textContent=s.pT;$('pNote').textContent=s.pN;$('pBack').textContent=s.back;$('bdgBtn').textContent=s.pBtn;$('gallBtn').textContent=s.gBtn;
- $('hT').textContent=s.hT;$('lBig').textContent=s.large;$('lTmr').textContent=s.timer;$('lAuto').textContent=s.voice;voiceNote();
+ $('hT').textContent=s.hT;$('lTmr').textContent=s.timer;$('lAuto').textContent=s.voice;voiceNote();
  $('bkT').textContent=s.bkT;$('bkTxt').textContent=s.bkTxt;$('bkOrder').textContent=s.order;$('bkVideo').textContent=s.video;$('bkOrder').classList.toggle('hide',!ORDER_URL);$('bkVideo').classList.toggle('hide',!VIDEO_URL);$('bkNote').textContent='';
  $('exitHome').textContent=s.exit;
  $('submit').textContent=s.submit;$('listen').textContent=s.listen;$('stopS').textContent=s.stop;$('exit').textContent=s.exit;$('report').textContent=s.report;
@@ -430,29 +544,44 @@ function ui(){const s=t();document.documentElement.lang=L?'hi':'en';
 $('bEN').onclick=()=>{L=0;ST.set('lang',0);ui()};$('bHI').onclick=()=>{L=1;ST.set('lang',1);ui()};
 function setTheme(x){document.documentElement.setAttribute('data-theme',x);ST.set('theme',x)}
 $('theme').onclick=()=>setTheme(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark');
-$('big').onchange=()=>{document.documentElement.classList.toggle('big',$('big').checked);ST.set('big',$('big').checked)};
+
 $('tmr').onchange=()=>{ST.set('tmr',$('tmr').checked);if(!$('tmr').checked)stopTimer()};
 $('bdgBtn').onclick=()=>show('pick');$('gallBtn').onclick=()=>{renderGallery();show('certs')};$('gBack').onclick=()=>show('home');
 $('bkOrder').onclick=()=>{if(ORDER_URL)window.open(ORDER_URL,'_blank')};$('bkVideo').onclick=()=>{if(VIDEO_URL)window.open(VIDEO_URL,'_blank')};
 /* modes */
 function shuf(a){a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a}
-function startMode(m,ch,ids){stopS();stopTimer();if(m===2&&!ch){show('pick');return}
+const DAY=864e5,IV=[1,3,7,14];
+const dueIds=()=>DATA.filter(q=>stat[q.id]&&stat[q.id].b>=0&&stat[q.id].d<=Date.now()).map(q=>q.id);
+function weakChs(){const r=[];for(let c=1;c<=35;c++){let a=0,k=0;DATA.filter(q=>q.ch===c).forEach(q=>{const x=stat[q.id];if(x){a+=x.a;k+=x.c}});if(a>=2&&k/a<.6)r.push(c)}return r}
+function eff(){return mode===12?'dx':(lm==='ch'?'ch':'rx')}
+function saveSess(){ST.set('sess',{m:mode,ch:chosenCh,ids:qs.map(q=>q.id),i:i,sc:sc,rows:rows.map(r=>({id:r.q.id,k:r.k,right:r.right})),lm:lm,ll:llUsed,ts:Date.now()})}
+function clearSess(){sess=null;ST.set('sess',null)}
+function startMode(m,ch,ids,resume){stopS();stopTimer();if(m===2&&!ch){show('pick');return}
  mode=m;chosenCh=ch||0;
  if(m===1)qs=shuf(DATA).slice(0,10);
+ else if(m===9)qs=shuf(DATA).slice(0,5);
+ else if(m===8)qs=shuf(DATA);
  else if(m===2)qs=DATA.filter(q=>q.ch===ch);
  else if(m===3){qs=[];for(let c=1;c<=35;c++)qs.push(shuf(DATA.filter(q=>q.ch===c))[0])}
  else if(m===4)qs=shuf(DATA.filter(q=>weak.includes(q.id))).slice(0,10);
  else if(m===5)qs=dailySet(dkey());
  else if(m===6)qs=shuf(DATA.filter(q=>bm.includes(q.id))).slice(0,10);
  else if(m===7)qs=(ids||[]).map(id=>DATA.find(q=>q.id===id)).filter(Boolean);
- if(!qs.length)return;lastIds=qs.map(q=>q.id);i=0;sc=0;answered=0;rows=[];sel=null;done=false;llMap={};llUsed=false;recorded=false;cur=null;show('play');renderQ(false)}
+ else if(m===10)qs=shuf(DATA.filter(q=>dueIds().includes(q.id))).slice(0,10);
+ else if(m===11){const w=weakChs();qs=shuf(DATA.filter(q=>w.includes(q.ch))).slice(0,10)}
+ else if(m===12)qs=shuf(DATA.filter(q=>DX_IDS.includes(q.id)));
+ else if(m===13)qs=shuf(DATA.filter(q=>stat[q.id]&&stat[q.id].a>0)).slice(0,10);
+ if(!qs.length)return;lastIds=qs.map(q=>q.id);i=0;sc=0;answered=0;rows=[];sel=null;done=false;llMap={};llUsed=false;recorded=false;cur=null;
+ if(resume&&resume.rows){rows=resume.rows.map(r=>({q:DATA.find(x=>x.id===r.id),k:r.k,right:r.right})).filter(r=>r.q);i=Math.min(resume.i,qs.length-1);sc=resume.sc;answered=rows.length;llUsed=!!resume.ll}
+ show('play');renderQ(false)}
+function resumeSess(){if(!sess)return false;if(sess.lm)lm=sess.lm;startMode(sess.m,sess.ch,sess.ids,sess);return true}
 function setBar(){const n=qs.length,p=Math.round(answered/n*100);$('pbar').style.width=p+'%';$('pctTxt').textContent=t().pc(answered,n,p)}
 /* timer (optional) */
 function stopTimer(){if(tint){clearInterval(tint);tint=null}}
 function showTm(){const el=$('tm');el.classList.toggle('hide',!($('tmr').checked&&!done));el.textContent='⏱ '+tleft;el.classList.toggle('low',tleft<=10)}
 function startTimer(){stopTimer();if(!$('tmr').checked||done){showTm();return}tleft=45;showTm();tint=setInterval(()=>{tleft--;showTm();if(tleft<=0){stopTimer();if(!done)submitAns(-1)}},1000)}
 function renderQ(keep){const q=qs[i],s=t();
- $('qCh').textContent=s.chap+' '+q.ch;$('qNo').textContent=s.qn(i+1,qs.length);setBar();
+ $('qCh').textContent=s.chap+' '+q.ch;$('qLm').textContent=s.lmName[eff()];$('dxH').classList.toggle('hide',eff()!=='dx');$('dxH').textContent=s.dxHint;$('qNo').textContent=s.qn(i+1,qs.length);setBar();
  $('qt').textContent=q.q[L];$('opts').innerHTML='';const hid=(!done&&llMap[i])||[];
  q.o[L].forEach((o,k)=>{const b=document.createElement('button');b.className='opt'+(hid.includes(k)?' gone':'');b.setAttribute('role','radio');b.setAttribute('aria-checked',sel===k);
   b.innerHTML='<span class="l">'+LET[k]+'</span><span></span>';b.lastChild.textContent=o;b.onclick=()=>{if(done)return;sel=k;[...$('opts').children].forEach((x,j)=>x.setAttribute('aria-checked',j===k))};$('opts').appendChild(b)});
@@ -460,51 +589,51 @@ function renderQ(keep){const q=qs[i],s=t();
  $('next').textContent=i===qs.length-1?s.fin:s.next;
  $('ll').textContent=llUsed?s.llUsed:s.ll;$('ll').disabled=llUsed||done;
  $('bm').textContent=bm.includes(q.id)?s.bmOn:s.bm;$('bm').setAttribute('aria-pressed',bm.includes(q.id));
- if(done){showFb();showTm()}else{$('fb').classList.add('hide');$('fb').innerHTML='';if(!keep){if($('auto').checked)speakQ();startTimer()}else showTm()}}
+ if(done){showFb();showTm()}else{$('fb').classList.add('hide');$('fb').innerHTML='';if(!keep){if(mode!==7)saveSess();if($('auto').checked)speakQ();startTimer()}else showTm()}}
 function speakQ(){const q=qs[i];say(q.q[L]+'. '+q.o[L].map((o,k)=>LET[k]+'. '+o).join('. '))}
 $('listen').onclick=()=>{const q=qs[i],s=t();if(!done)speakQ();else say(s.ans+' '+LET[q.a]+'. '+q.o[L][q.a]+'. '+s.why+': '+q.w[L])};
 $('stopS').onclick=stopS;
 $('ll').onclick=()=>{if(llUsed||done)return;const q=qs[i],wr=[0,1,2,3].filter(k=>k!==q.a),h=shuf(wr).slice(0,2);llMap[i]=h;llUsed=true;if(h.includes(sel))sel=null;renderQ(true)};
 $('bm').onclick=()=>{const q=qs[i];bm=bm.includes(q.id)?bm.filter(x=>x!==q.id):bm.concat([q.id]);ST.set('bm',bm);renderQ(true)};
 $('submit').onclick=()=>{if(sel===null){alert(t().pick);return}submitAns(sel)};
+function recStat(q,right){const x=stat[q.id]||{a:0,c:0,b:-1,d:0};x.a++;if(right)x.c++;if(!right){x.b=0;x.d=Date.now()+IV[0]*DAY}else if(x.b>=0){x.b++;if(x.b>=IV.length){x.b=-1;x.d=0}else x.d=Date.now()+IV[x.b]*DAY}stat[q.id]=x;ST.set('stat',stat)}
 function submitAns(k){if(done)return;stopTimer();const q=qs[i],right=k===q.a;done=true;answered++;if(right)sc++;
- rows.push({q:q,k:k,right:right});
+ rows.push({q:q,k:k,right:right});recStat(q,right);
  let d=doneCh[q.ch]||[];if(!d.includes(q.id)){d.push(q.id);doneCh[q.ch]=d;ST.set('chdone',doneCh)}
  if(right){weak=weak.filter(x=>x!==q.id);let m=mast[q.ch]||[];if(!m.includes(q.id)){m.push(q.id);mast[q.ch]=m;ST.set('mast',mast)}}else if(!weak.includes(q.id)){weak.push(q.id)}ST.set('weak',weak);
- setBar();renderQ(true);if($('auto').checked){const s=t();say(right?s.ok+'. '+q.w[L]:s.bad+'. '+s.ans+' '+LET[q.a]+'. '+q.o[L][q.a]+'. '+s.why+': '+q.w[L])}
+ setBar();
+ if(eff()==='ch'){stopS();if(i<qs.length-1){i++;sel=null;done=false;renderQ(false)}else finish();return}
+ renderQ(true);if($('auto').checked){const s=t();say(right?s.ok+'. '+q.w[L]:s.bad+'. '+s.ans+' '+LET[q.a]+'. '+q.o[L][q.a]+'. '+s.why+': '+q.w[L])}
  $('fb').scrollIntoView({behavior:'smooth',block:'nearest'})}
 function showFb(){const q=qs[i],s=t(),r=rows[rows.length-1];const right=r&&r.right;
- [...$('opts').children].forEach((b,j)=>{b.disabled=true;if(j===q.a)b.classList.add('ok');else if(r&&j===r.k)b.classList.add('bad')});
+ [...$('opts').children].forEach((b,j)=>{b.disabled=true;if(j===q.a){b.classList.add('ok');b.lastChild.textContent='✓ '+q.o[L][j]}else if(r&&j===r.k){b.classList.add('bad');b.lastChild.textContent='✗ '+q.o[L][j]}});const dx=eff()==='dx';
  const f=$('fb');f.classList.remove('hide');
  const yours=r&&r.k<0?'<p><b>'+s.yours+':</b> '+s.noAns+'. '+s.tmUp+'</p>':'<p><b>'+s.yours+':</b> '+LET[r.k]+'. '+esc(q.o[L][r.k])+'</p>';
  let sm='';if(!right){sm='<div class="sum"><b>'+s.sum(q.ch)+'</b><ul>'+DATA.filter(x=>x.ch===q.ch).map(x=>'<li>'+esc(x.w[L])+'</li>').join('')+'</ul></div>'}
  f.innerHTML='<div class="pad"><span class="rxm" aria-hidden="true">Rx</span><div class="stamp '+(right?'ok':'bad')+'">'+(right?s.ok:s.bad)+'</div>'+(right?'':yours)+
-  '<p><b>'+s.ans+':</b> '+LET[q.a]+'. '+esc(q.o[L][q.a])+'</p><p><b>'+s.why+':</b> '+esc(q.w[L])+'</p><p class="ref">'+s.ref+q.ch+'</p>'+sm+'</div>'}
+  '<p><b>'+(dx?s.dxAns:s.ans)+':</b> '+LET[q.a]+'. '+esc(q.o[L][q.a])+'</p><p><b>'+(dx?s.dxWhy:s.why)+':</b> '+esc(q.w[L])+'</p><p class="ref">'+s.ref+q.ch+'</p>'+sm+'</div>'}
 $('next').onclick=()=>{stopS();if(i<qs.length-1){i++;sel=null;done=false;renderQ(false)}else finish()};
 /* exit with confirmation */
-function exitTo(){if(confirm(t().exitQ)){stopS();stopTimer();show('home');ui()}}
+function exitTo(){if(confirm(t().exitQ)){stopS();stopTimer();if(!$('play').classList.contains('hide')&&mode!==7)saveSess();show('home');ui()}}
 $('exit').onclick=exitTo;$('exitEnd').onclick=exitTo;$('pBack').onclick=()=>show('home');
 $('exitHome').onclick=()=>{if(confirm(t().exitApp)){stopS();try{window.close()}catch(e){}show('bye')}};
 $('byeB').onclick=()=>{show('home');ui()};
 $('homeBtn').onclick=()=>{show('home');ui()};$('again').onclick=()=>startMode(mode,chosenCh,lastIds);
 $('dGo').onclick=()=>startMode(5);
 /* report */
-$('report').onclick=async()=>{const q=qs[i],s=t(),body=s.repB(q);
- if(REPORT_URL){window.open(REPORT_URL+(REPORT_URL.includes('?')?'&':'?')+'q='+q.id,'_blank');return}
- const txt=s.repT+' – '+body;
- try{if(navigator.share){await navigator.share({title:s.repT,text:txt});return}}catch(e){}
- try{await navigator.clipboard.writeText(txt);alert(s.copied)}catch(e){prompt(s.copied,txt)}};
+$('report').onclick=()=>openFb(0,qs[i]);
 /* result */
 function grade(p){const g=t().grades;return p>=90?g[0]:p>=75?g[1]:p>=60?g[2]:g[3]}
 function genId(){const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let r='';for(let k=0;k<4;k++)r+=A[Math.floor(Math.random()*A.length)];const d=new Date();return 'BDQ-'+String(d.getFullYear()).slice(2)+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')+'-'+r}
 function finish(){stopTimer();show('end');rvMode='wrong';const n=qs.length,p=Math.round(sc/n*100);
- if(!recorded){recorded=true;hist.push({ts:Date.now(),m:mode,s:sc,n:n,p:p});hist=hist.slice(-60);ST.set('hist',hist);
+ if(!recorded){recorded=true;clearSess();hist.push({ts:Date.now(),m:mode,s:sc,n:n,p:p});hist=hist.slice(-60);ST.set('hist',hist);
   if(mode===5&&!daily[dkey()]){daily[dkey()]={s:sc,n:n};ST.set('daily',daily)}
-  cur={id:genId(),sc:sc,n:n,p:p,m:mode,chs:[...new Set(qs.map(q=>q.ch))].sort((a,b)=>a-b),ts:Date.now()};
+  cur={id:genId(),sc:sc,n:n,p:p,m:mode,att:rows.filter(r=>r.k>=0).length,chs:[...new Set(qs.map(q=>q.ch))].sort((a,b)=>a-b),ts:Date.now()};
   if(p>=80)confetti()}
  try{$('pname').value=ST.get('name','')}catch(e){}renderEnd();updPrev()}
 function renderEnd(){const s=t(),n=qs.length,p=Math.round(sc/n*100);
  $('score').textContent=sc+' / '+n;$('grade').textContent=grade(p);$('endPct').textContent=s.modeName[mode-1]+' · '+p+'%';
+const un=rows.filter(r=>r.k<0).length;$('anl').textContent=s.an(rows.length-un,sc,rows.length-un-sc,un);$('cmpl').textContent=s.complete;
  $('cmp').textContent=(mode===7&&friendScore!=null)?s.cmp(friendScore,sc,n):'';
  $('wkT').textContent=s.weak;const by={};rows.filter(r=>!r.right).forEach(r=>by[r.q.ch]=(by[r.q.ch]||0)+1);
  const ks=Object.keys(by).sort((a,b)=>a-b);$('weak').innerHTML=ks.length?ks.map(c=>'<span class="chip">'+s.wk(c,by[c])+'</span>').join(''):'<span>'+s.noWeak+'</span>';
@@ -594,9 +723,107 @@ async function renderGallery(){const s=t(),g=$('cg');g.innerHTML='';if(!certs.le
   const b2=document.createElement('button');b2.className='btn alt';b2.textContent=s.wa;b2.onclick=()=>shareCert(c);
   const b3=document.createElement('button');b3.className='btn red';b3.textContent=s.del;b3.onclick=()=>{if(confirm(s.delQ)){certs=certs.filter(x=>x.id!==c.id);ST.set('certs',certs);renderGallery()}};
   row.append(b1,b2,b3);it.appendChild(row);g.appendChild(it)}}
+/* v4: dashboard, hub, revision, feedback, help, scorecard, PWA */
+(function seed(){if(Object.keys(stat).length)return;let any=false;for(const c in doneCh)doneCh[c].forEach(id=>{stat[id]=stat[id]||{a:1,c:0,b:-1,d:0};any=true});for(const c in mast)mast[c].forEach(id=>{(stat[id]=stat[id]||{a:1,c:0,b:-1,d:0}).c=1;any=true});weak.forEach(id=>{const x=stat[id]=stat[id]||{a:1,c:0,b:-1,d:0};x.b=0;x.d=Date.now();any=true});if(any)ST.set('stat',stat)})();
+const fmtD=ts=>new Date(ts).toLocaleDateString(L?'hi-IN':'en-IN',{day:'numeric',month:'short',year:'numeric'});
+function chStats(){const o={};for(let c=1;c<=35;c++)o[c]={a:0,k:0};DATA.forEach(q=>{const x=stat[q.id];if(x){o[q.ch].a+=x.a;o[q.ch].k+=x.c}});return o}
+function renderDash(){const s=t(),cs=chStats();let A=0,K=0,M=0;DATA.forEach(q=>{const x=stat[q.id];if(x){A+=x.a;K+=x.c;if(x.c>0)M++}});let dc=0,mc=0;for(let c=1;c<=35;c++){if(isDone(c))dc++;if(isMast(c))mc++}
+ $('dbT').textContent=s.dbT;
+ const tl=[[A,s.dbAtt],[K,s.dbCor],[(A?Math.round(K/A*100):0)+'%',s.dbAcc],[dc+' / 35',s.dbCh]];$('tiles').innerHTML=tl.map(x=>'<div class="tile"><b>'+x[0]+'</b><span>'+x[1]+'</span></div>').join('');
+ $('dbProg').textContent=s.dbProg(M);$('dbBar').style.width=Math.round(M/105*100)+'%';
+ let tr=null;if(hist.length>=4){const av=a=>a.reduce((x,r)=>x+r.p,0)/a.length,rc=hist.slice(-3),pv=hist.slice(-6,-3);tr=Math.round(av(rc)-av(pv))}$('dbTrend').textContent=s.dbTrend(tr);
+ $('dbBest').textContent=hist.length?s.dbBest(Math.max(...hist.map(r=>r.p))):'';
+ $('dbChartT').textContent=s.dbChart;let g='<svg viewBox="0 0 350 84" role="img" aria-label="'+s.dbChart+'">';for(let c=1;c<=35;c++){const o=cs[c],x=6+(c-1)*9.8,h=o.a?Math.max(3,Math.round(o.k/o.a*56)):3,col=!o.a?'var(--line)':(o.k/o.a>=.6?'var(--teal)':'var(--am)');g+='<rect x="'+x+'" y="'+(62-h)+'" width="7.5" height="'+h+'" rx="1.5" fill="'+col+'"/>';if(c%5==0||c==1)g+='<text class="gtx" x="'+(x+3.7)+'" y="76" text-anchor="middle">'+c+'</text>'}g+='</svg>';$('dbChart').innerHTML=g;
+ $('dbStrongT').textContent=s.dbStrong;$('dbNeedT').textContent=s.dbNeed;
+ const st=[],nd=[];for(let c=1;c<=35;c++){const o=cs[c];if(o.a>=3&&o.k/o.a>=.8)st.push(c);if(o.a>=2&&o.k/o.a<.6)nd.push(c)}
+ const chips=(a,w)=>a.length?a.map(c=>'<span class="chip">'+s.chap+' '+c+' · '+Math.round(cs[c].k/cs[c].a*100)+'%</span>').join(''):'<span>'+s.dbNone+'</span>';$('dbStrong').innerHTML=chips(st);$('dbNeed').innerHTML=chips(nd);
+ $('dbHistT').textContent=s.dbHist;$('dbHist').innerHTML=hist.length?hist.slice(-6).reverse().map(r=>'<div class="hl">'+fmtD(r.ts)+' · '+(s.modeName[r.m-1]||'')+' · <b>'+r.s+'/'+r.n+' ('+r.p+'%)</b></div>').join(''):'<p class="sm">'+s.hNone+'</p>';
+ $('dbBadgesT').textContent=s.dbBadges;const sk=streak(),perf=hist.some(r=>r.p===100&&r.n>=3);
+ const bl=[['b25',A>=25],['b50',A>=50],['b100',A>=100],['b250',A>=250],['s3',sk>=3],['s7',sk>=7],['s30',sk>=30],['perf',perf],['m10',mc>=10],['c35',dc>=35]];
+ $('dbBadges').innerHTML=bl.map(b=>'<span class="'+(b[1]?'on':'')+'">'+(b[1]?'✓ ':'○ ')+s.bd[b[0]]+'</span>').join('')}
+function renderHome(){const s=t();$('intro').textContent=s.intro;$('goStart').textContent=s.start;
+ let txt='';if(sess&&sess.ids&&sess.i<sess.ids.length)txt=s.contS(s.modeName[sess.m-1]||'',sess.i+1,sess.ids.length);else if(hist.length||Object.keys(doneCh).length){let cu=0;for(let c=1;c<=35;c++)if(!isDone(c)){cu=c;break}if(cu)txt=s.contC(cu)}
+ $('goCont').classList.toggle('hide',!txt);$('goCont').textContent=txt;
+ renderDash();$('goRev').textContent=s.rvBtn(dueIds().length);
+ $('fsT').textContent=s.fs;$('fsRow').innerHTML='';s.fsL.forEach((x,k)=>{const b=document.createElement('button');b.textContent=x;b.setAttribute('aria-pressed',fs===k);b.setAttribute('aria-label',s.fs+' '+x);b.onclick=()=>{fs=k;ST.set('fs',k);document.documentElement.setAttribute('data-fs',k);renderHome()};$('fsRow').appendChild(b)});
+ $('abT').textContent=s.abT;$('abL').innerHTML=s.abTxt.map(x=>'<p class="sm">'+esc(x)+'</p>').join('');
+ $('hpBtn').textContent=s.hpBtn;$('fbBtn').textContent=s.fbBtn;
+ $('hpT').textContent=s.hpT;$('hpL').innerHTML=s.hp.map(x=>'<li>'+esc(x)+'</li>').join('');
+ $('hpBack').textContent=s.back2;$('hubBack').textContent=s.back2;$('rvBack').textContent=s.back2;$('fbBack').textContent=s.back2;
+ renderHub();renderRev();renderFbStatic();
+ $('scShare').textContent=s.scShare;$('scDl').textContent=s.scDl;$('scPrn').textContent=s.scPrn;
+ $('goInstall').textContent=s.install}
+/* start learning hub */
+function modeBtn(icon,title,desc,on,fn,pressed){const b=document.createElement('button');b.className='mode';b.disabled=on===false;if(pressed!==undefined)b.setAttribute('aria-pressed',pressed);b.innerHTML='<span class="ico" aria-hidden="true">'+icon+'</span><span><b></b><small></small></span>';b.querySelector('b').textContent=(pressed===true?'✓ ':'')+title;b.querySelector('small').textContent=desc;b.onclick=fn;return b}
+function renderHub(){const s=t();$('hubT').textContent=s.hubT;$('lmT').textContent=s.lmT;$('qT').textContent=s.qT;const lL=$('lmList');lL.innerHTML='';
+ const lmCur=lm==='ch'?'ch':'rx';
+ lL.appendChild(modeBtn('💊',s.lm_rx,s.lm_rxd,true,()=>{lm='rx';ST.set('lm',lm);renderHub()},lmCur==='rx'));
+ lL.appendChild(modeBtn('⏱',s.lm_ch,s.lm_chd,true,()=>{lm='ch';ST.set('lm',lm);renderHub()},lmCur==='ch'));
+ lL.appendChild(modeBtn('🩺',s.lm_dx,s.lm_dxd(DX_IDS.length),true,()=>{startMode(12)}));
+ const q=$('qList');q.innerHTML='';
+ [['🩺',s.q5,()=>startMode(9)],['🩺',s.q10,()=>startMode(1)],['📖',s.qCh,()=>startMode(2)],['📋',s.qFull,()=>startMode(3)],['📚',s.qAll,()=>startMode(8)]].forEach(x=>q.appendChild(modeBtn(x[0],x[1][0],x[1][1],true,x[2])));
+ $('tmrBtn').textContent=s.tmrBtn($('tmr').checked);$('lvl').textContent=s.lvl}
+$('goStart').onclick=()=>{renderHub();show('hub')};$('hubBack').onclick=()=>show('home');
+$('tmrBtn').onclick=()=>{$('tmr').checked=!$('tmr').checked;ST.set('tmr',$('tmr').checked);renderHub()};
+$('goCont').onclick=()=>{if(!resumeSess()){let cu=1;for(let c=1;c<=35;c++)if(!isDone(c)){cu=c;break}startMode(2,cu)}};
+/* revision */
+function renderRev(){const s=t(),l=$('rvList');l.innerHTML='';const due=dueIds().length,wc=weakChs(),done=DATA.filter(q=>stat[q.id]&&stat[q.id].a>0).length;$('rvT').textContent=s.rvT;
+ l.appendChild(modeBtn('🔁',s.rvDue+' · '+s.cnt(due),s.rvDueD,due>0,()=>startMode(10)));
+ l.appendChild(modeBtn('💊',s.rvWrong+' · '+s.cnt(weak.length),'',weak.length>0,()=>startMode(4)));
+ l.appendChild(modeBtn('⭐',s.rvMarked+' · '+s.cnt(bm.length),'',bm.length>0,()=>startMode(6)));
+ l.appendChild(modeBtn('🎯',s.rvWeak,s.rvWeakN(wc),wc.length>0,()=>startMode(11)));
+ l.appendChild(modeBtn('✅',s.rvDone+' · '+s.cnt(done),'',done>0,()=>startMode(13)));
+ $('rvClear').textContent=s.rvClear;$('rvReset').textContent=s.rvReset}
+$('goRev').onclick=()=>{renderRev();show('rev')};$('rvBack').onclick=()=>{show('home');ui()};
+$('rvClear').onclick=()=>{if(!confirm(t().rvClearQ))return;weak=[];ST.set('weak',weak);for(const k in stat){stat[k].b=-1;stat[k].d=0}ST.set('stat',stat);renderRev();msg('rvMsg',t().rvDid)};
+$('rvReset').onclick=()=>{if(!confirm(t().rvResetQ))return;try{Object.keys(localStorage).filter(k=>k.indexOf('bdq_')===0).forEach(k=>localStorage.removeItem(k))}catch(e){}location.reload()};
+/* feedback */
+let fbType=0,fbQ=null,fbFrom='home';
+function renderFbStatic(){const s=t();$('fbTT').textContent=s.fbT;$('fbTypeL').textContent=s.fbType;$('fbQL').textContent=s.fbQ;$('fbML').textContent=s.fbMsg;$('fbMake').textContent=s.fbMake;$('fbShare').textContent=s.fbShare;$('fbCopy').textContent=s.fbCopy;$('fbNote').textContent=s.fbNote;
+ const f=$('fbTypes');f.innerHTML='';[s.fbT1,s.fbT2,s.fbT3,s.fbT4].forEach((x,k)=>{const b=document.createElement('button');b.setAttribute('role','radio');b.setAttribute('aria-checked',fbType===k);b.textContent=x;b.onclick=()=>{fbType=k;renderFbStatic()};f.appendChild(b)})}
+function openFb(type,q){fbFrom=$('play').classList.contains('hide')?'home':'play';fbType=type||0;fbQ=q||null;$('fbQ').value=q?q.id:'';$('fbMsg').value='';$('fbOut').classList.add('hide');$('fbRow').classList.add('hide');msg('fbMsgS','');renderFbStatic();show('fbk')}
+$('fbBtn').onclick=()=>openFb(2,null);$('hpBtn').onclick=()=>{show('help')};$('hpBack').onclick=()=>show('home');
+$('fbBack').onclick=()=>{if(fbFrom==='play'&&qs.length){show('play')}else{show('home')}};
+let fbText='';
+$('fbMake').onclick=()=>{const s=t(),txt=$('fbMsg').value.trim(),qid=$('fbQ').value.trim();if(!txt){msg('fbMsgS',s.fbEmpty);return}
+ const ty=[s.fbT1,s.fbT2,s.fbT3,s.fbT4][fbType],qq=qid&&DATA.find(x=>x.id===+qid);
+ fbText=s.fbHead+'\n'+ty+'\nApp: If a Banker Becomes a Doctor – Book Quiz (v4)\n'+(L?'Language: Hindi':'Language: English')+'\n'+(qid?'Question ID: '+qid+(qq?' (Chapter '+qq.ch+')':'')+'\n':'')+txt;
+ $('fbOut').textContent=fbText;$('fbOut').classList.remove('hide');$('fbRow').classList.remove('hide');msg('fbMsgS','')};
+$('fbShare').onclick=async()=>{try{if(navigator.share){await navigator.share({title:t().fbHead,text:fbText});return}}catch(e){if(e&&e.name==='AbortError')return}try{await navigator.clipboard.writeText(fbText);msg('fbMsgS',t().fbCopied)}catch(e){prompt(t().fbCopied,fbText)}};
+$('fbCopy').onclick=async()=>{try{await navigator.clipboard.writeText(fbText);msg('fbMsgS',t().fbCopied)}catch(e){prompt(t().fbCopied,fbText)}};
+/* scorecard */
+async function drawScore(c){await heroReady;const s=S[c.L?'hi':'en'],W=1080,H=1350,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d'),ff='"Noto Sans Devanagari","Segoe UI",Roboto,Arial,sans-serif',NAVY='#12293f',GOLD='#b88416',TEAL='#0b6666';
+ const T=(txt,cx,y,sz,col,wt,maxW,al)=>{let f=sz;x.font=(wt||'normal')+' '+f+'px '+ff;while(maxW&&x.measureText(txt).width>maxW&&f>14){f-=2;x.font=(wt||'normal')+' '+f+'px '+ff}x.textAlign=al||'center';x.fillStyle=col;x.fillText(txt,cx,y)};
+ x.fillStyle='#fffdf6';x.fillRect(0,0,W,H);x.fillStyle=NAVY;x.fillRect(0,0,W,150);x.fillStyle=GOLD;x.fillRect(0,150,W,8);
+ T(s.scT,W/2,70,44,'#fff','bold',980);T('If a Banker Becomes a Doctor',W/2,120,34,'#f0c24a','bold',980);
+ if(HIMG.naturalWidth)x.drawImage(HIMG,40,185,1000,476);
+ T(c.sc+' / '+c.n,W/2,800,150,NAVY,'bold',900);T(c.p+'%  ·  '+gradeOf(c.p,s),W/2,880,60,c.p>=60?TEAL:'#9a5b00','bold',960);
+ T(s.complete,W/2,945,38,'#333','normal',960);
+ const rowsT=[[s.scQuiz,s.modeName[c.m-1]],[s.scAtt,String(c.att==null?c.n:c.att)],[s.scCor,String(c.sc)],[s.scDate,new Date(c.ts).toLocaleDateString(c.L?'hi-IN':'en-IN',{day:'numeric',month:'long',year:'numeric'})]];
+ rowsT.forEach((r,k)=>{const y=1010+k*52;T(r[0]+':',140,y,34,'#666','normal',300,'left');T(r[1],360,y,36,NAVY,'bold',640,'left')});
+ T(s.by,W/2,1250,26,'#555','normal',1000);T(s.dev,W/2,1288,24,NAVY,'bold',1000);T(s.cDis,W/2,1322,22,'#777','normal',1000);
+ return cv}
+const pngBlob=cv=>new Promise(r=>cv.toBlob(r,'image/png'));
+async function sharePng(cv,name,txt){const b=await pngBlob(cv),f=new File([b],name,{type:'image/png'});
+ if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],text:txt});return}catch(e){if(e&&e.name==='AbortError')return}}
+ const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},5000);window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank')}
+async function dlPng(cv,name){const b=await pngBlob(cv),f=new File([b],name,{type:'image/png'});
+ if(isIOS()&&navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});return}catch(e){if(e&&e.name==='AbortError')return}}
+ const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},5000)}
+const scData=()=>cur?Object.assign({},cur,{L:L}):null;
+$('scShare').onclick=async()=>{const c=scData();if(!c)return;const cv=await drawScore(c);await sharePng(cv,'Quiz_Scorecard_'+c.id+'.png',t().scShareT(c.sc,c.n,liveUrl()))};
+$('scDl').onclick=async()=>{const c=scData();if(!c)return;const cv=await drawScore(c);await dlPng(cv,'Quiz_Scorecard_'+c.id+'.png')};
+$('scPrn').onclick=()=>{const c=scData();if(!c)return;const w=window.open('','_blank');if(!w){msg('cMsg',t().popup);return}try{w.document.write('<html><body style="font-family:sans-serif;padding:24px">'+esc(t().prnWait)+'</body></html>')}catch(e){}
+ drawScore(c).then(cv=>{if(w.closed)return;w.document.open();w.document.write('<html><head><title>'+c.id+'</title><style>@page{size:A4 portrait;margin:8mm}body{margin:0}img{width:100%}</style></head><body><img src="'+cv.toDataURL('image/png')+'" onload="setTimeout(function(){print()},300)"></body></html>');w.document.close()})};
+/* PWA */
+let deferredInstall=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;$('goInstall').classList.remove('hide')});
+window.addEventListener('appinstalled',()=>{deferredInstall=null;$('goInstall').classList.add('hide')});
+$('goInstall').onclick=async()=>{if(!deferredInstall)return;deferredInstall.prompt();try{await deferredInstall.userChoice}catch(e){}deferredInstall=null;$('goInstall').classList.add('hide')};
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}
 /* boot */
 $('auto').checked=ST.get('auto',false);$('auto').onchange=()=>{ST.set('auto',$('auto').checked);if(!$('auto').checked)stopS()};
-$('big').checked=ST.get('big',false);document.documentElement.classList.toggle('big',$('big').checked);
+document.documentElement.setAttribute('data-fs',fs);
 $('tmr').checked=ST.get('tmr',false);
 L=ST.get('lang',0);
 setTheme(ST.get('theme',(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light'));
