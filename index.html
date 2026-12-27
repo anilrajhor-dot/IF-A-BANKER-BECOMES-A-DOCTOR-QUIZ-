@@ -410,7 +410,7 @@ const S={en:{
  chT:"Friend challenge",chTxt:(n,s)=>"A friend sent you "+n+" questions"+(s!=null?" and scored "+s+"/"+n:"")+". Try the same questions.",chGo:"Accept challenge",chal:"🤝 Challenge a friend (same questions)",
  chShare:(s,n,u)=>"I scored "+s+"/"+n+" on this quiz about the book “If a Banker Becomes a Doctor”. Can you beat me on the same questions? "+u,cmp:(f,y,n)=>"Friend: "+f+"/"+n+" · You: "+y+"/"+n,
  gT:"My certificates · saved on this phone only",gNone:"No certificate yet. Finish a quiz and type your name to create one.",del:"Delete",delQ:"Delete this certificate from this phone?",
- ft:"Free learning quiz. No login. Progress saved on this phone only.",dev:"Quiz developed by Anil Sharma, Former General Manager, Central Bank of India",upd:"Updated 27 December 2026 · Version 4.5.2",
+ ft:"Free learning quiz. No login. Progress saved on this phone only.",dev:"Quiz developed by Anil Sharma, Former General Manager, Central Bank of India",upd:"Updated 27 December 2026 · Version 4.5.3",
  cAch:"CERTIFICATE OF ACHIEVEMENT",cPar:"CERTIFICATE OF PARTICIPATION",cThis:"This is to certify that",cBody:"has completed the free learning quiz based on the book",
  cScore:(s,n,p,g)=>"Score: "+s+" / "+n+" ("+p+"%)  ·  Grade: "+g,cMode:m=>"Mode: "+m,cCh:c=>"Chapters covered: "+c,cDate:(d,id)=>"Date: "+d+"  ·  Certificate ID: "+id,
  cDis:"Free learning quiz. This certificate is not a professional or academic qualification.",cQR:"Scan to take the quiz",cName:"Your name",seal:["ACHIEVEMENT","PARTICIPATION"],sealT:"BOOK QUIZ",
@@ -439,7 +439,7 @@ hi:{
  chT:"मित्र की चुनौती",chTxt:(n,s)=>"आपके मित्र ने "+n+" प्रश्न भेजे हैं"+(s!=null?" और "+n+" में से "+s+" अंक पाए":"")+"। वही प्रश्न आज़माएँ।",chGo:"चुनौती स्वीकार करें",chal:"🤝 मित्र को चुनौती दें (वही प्रश्न)",
  chShare:(s,n,u)=>"मैंने पुस्तक “If a Banker Becomes a Doctor” पर इस क्विज़ में "+n+" में से "+s+" अंक पाए। क्या आप वही प्रश्न हल करके मुझे हरा सकते हैं? "+u,cmp:(f,y,n)=>"मित्र: "+f+"/"+n+" · आप: "+y+"/"+n,
  gT:"मेरे प्रमाणपत्र · केवल इसी फ़ोन में सहेजे",gNone:"अभी कोई प्रमाणपत्र नहीं। क्विज़ पूरा करके नाम लिखें।",del:"हटाएँ",delQ:"क्या यह प्रमाणपत्र इस फ़ोन से हटाएँ?",
- ft:"निःशुल्क शिक्षण क्विज़। लॉगिन नहीं। प्रगति केवल इसी फ़ोन में सहेजी जाती है।",dev:"क्विज़ विकासकर्ता: अनिल शर्मा, पूर्व महाप्रबंधक, सेंट्रल बैंक ऑफ़ इंडिया",upd:"अद्यतन: 27 दिसंबर 2026 · संस्करण 4.5.2",
+ ft:"निःशुल्क शिक्षण क्विज़। लॉगिन नहीं। प्रगति केवल इसी फ़ोन में सहेजी जाती है।",dev:"क्विज़ विकासकर्ता: अनिल शर्मा, पूर्व महाप्रबंधक, सेंट्रल बैंक ऑफ़ इंडिया",upd:"अद्यतन: 27 दिसंबर 2026 · संस्करण 4.5.3",
  cAch:"उपलब्धि प्रमाणपत्र",cPar:"भागीदारी प्रमाणपत्र",cThis:"प्रमाणित किया जाता है कि",cBody:"ने पुस्तक पर आधारित निःशुल्क शिक्षण क्विज़ पूरा किया",
  cScore:(s,n,p,g)=>"अंक: "+s+" / "+n+" ("+p+"%)  ·  श्रेणी: "+g,cMode:m=>"प्रकार: "+m,cCh:c=>"शामिल अध्याय: "+c,cDate:(d,id)=>"दिनांक: "+d+"  ·  प्रमाणपत्र क्रमांक: "+id,
  cDis:"निःशुल्क शिक्षण क्विज़। यह प्रमाणपत्र कोई व्यावसायिक या शैक्षणिक योग्यता नहीं है।",cQR:"क्विज़ खेलने के लिए स्कैन करें",cName:"आपका नाम",seal:["उपलब्धि","भागीदारी"],sealT:"पुस्तक क्विज़",
@@ -962,7 +962,7 @@ $('fbBack').onclick=()=>{if(fbFrom==='play'&&qs.length){show('play')}else{show('
 let fbText='';
 $('fbMake').onclick=()=>{const s=t(),txt=$('fbMsg').value.trim(),qid=$('fbQ').value.trim();if(!txt){msg('fbMsgS',s.fbEmpty);return}
  const ty=[s.fbT1,s.fbT2,s.fbT3,s.fbT4][fbType],qq=qid&&QBY(+qid);
- fbText=s.fbHead+'\n'+ty+'\nApp: If a Banker Becomes a Doctor – Book Quiz (v4.5.2)\n'+(L?'Language: Hindi':'Language: English')+'\n'+(qid?'Question ID: '+qid+(qq?' (Chapter '+qq.ch+')':'')+'\n':'')+txt;
+ fbText=s.fbHead+'\n'+ty+'\nApp: If a Banker Becomes a Doctor – Book Quiz (v4.5.3)\n'+(L?'Language: Hindi':'Language: English')+'\n'+(qid?'Question ID: '+qid+(qq?' (Chapter '+qq.ch+')':'')+'\n':'')+txt;
  $('fbOut').textContent=fbText;$('fbOut').classList.remove('hide');$('fbRow').classList.remove('hide');msg('fbMsgS','')};
 $('fbShare').onclick=async()=>{try{if(navigator.share){await navigator.share({title:t().fbHead,text:fbText});return}}catch(e){if(e&&e.name==='AbortError')return}try{await navigator.clipboard.writeText(fbText);msg('fbMsgS',t().fbCopied)}catch(e){prompt(t().fbCopied,fbText)}};
 $('fbCopy').onclick=async()=>{try{await navigator.clipboard.writeText(fbText);msg('fbMsgS',t().fbCopied)}catch(e){prompt(t().fbCopied,fbText)}};

@@ -1,5 +1,10 @@
 # Changelog
 
+## v4.5.3 (27 December 2026) — service worker cache `bdq-v4-11`
+- `financial-calculator.html` v8.24: new "🔠 Figures" button next to Dark mode cycles Normal, Large and Extra large for the result figures, table figures and the simple-calculator display. The choice is remembered on the device and works in dark mode.
+- No quiz question, answer or calculation changed; no calculation changed in the calculator.
+
+
 ## v4.5.2 (27 December 2026) — service worker cache `bdq-v4-10`
 - `financial-calculator.html` updated from v8.22 to **v8.23** after a calculation audit (see Financial_Calculator_Calculation_Audit.md):
   - Recurring Deposit: each instalment now earns interest only for the months it is held in the quarter (was a full quarter for every instalment, overstating maturity by about 0.6%; e.g. ₹1,000 x 12 months at 7% now ₹12,462.41, was ₹12,534.27).
