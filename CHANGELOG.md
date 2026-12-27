@@ -1,5 +1,12 @@
 # Changelog
 
+## v4.4 (27 December 2026) — service worker cache `bdq-v4-7`
+- Result screen: score ring (green correct, red wrong, grey skipped) with a legend.
+- Dashboard: chapter map (35 coloured tiles: not tried, below 60%, 60% or more; book questions), Book vs Practical accuracy bars, and a 7-day activity chart of questions answered.
+- All new graphics are drawn in-app (no images, no internet), English and Hindi, and fit a 360 px phone.
+- No question, answer or calculation changed.
+
+
 ## v4.3.1 (27 December 2026) — service worker cache `bdq-v4-6`
 - Correct answer now also shows a praise badge ("Excellent!", "Well done!", "Correct!", "Brilliant!", "Spot on!"; Hindi: शाबाश!, बहुत बढ़िया! and others) along with the floating balloons. The first question of a quiz always says "Excellent!".
 - Phones set to "reduce motion" get the praise badge without the moving balloons.

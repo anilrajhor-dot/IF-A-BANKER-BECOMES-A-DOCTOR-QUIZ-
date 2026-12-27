@@ -181,6 +181,11 @@ html[data-fs="2"] body{font-size:22px}html[data-fs="2"] .q{font-size:28px}html[d
 .praise{position:absolute;left:50%;top:30%;transform:translate(-50%,0);background:#12293f;color:#fff;border:3px solid #f0c24a;border-radius:40px;padding:12px 26px;font-size:28px;font-weight:800;white-space:nowrap;box-shadow:0 8px 24px rgba(0,0,0,.35);animation:praiseIn 2.1s ease-out forwards}
 @keyframes praiseIn{0%{opacity:0;transform:translate(-50%,20px) scale(.6)}15%{opacity:1;transform:translate(-50%,0) scale(1.08)}25%{transform:translate(-50%,0) scale(1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-20px) scale(1)}}
 @media (prefers-reduced-motion:reduce){.praise{animation:praiseFade 2s forwards}@keyframes praiseFade{0%,80%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,0)}}}
+
+.cmap{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:8px 0}.cmap span{text-align:center;padding:6px 0;border-radius:8px;font-size:14px;font-weight:700}
+.cmap .n,.cmk .n{background:var(--line);color:var(--mut)}.cmap .a,.cmk .a{background:#f6c76b;color:#5a3600}.cmap .g,.cmk .g{background:#2e9e57;color:#fff}
+.cmk{display:flex;gap:12px;flex-wrap:wrap;font-size:14px}.cmk i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.bpr{display:grid;grid-template-columns:84px 1fr 48px;gap:8px;align-items:center;margin:6px 0;font-size:15px}.bpr b{text-align:right}.bpb{height:12px;background:var(--line);border-radius:7px;overflow:hidden}.bpb i{display:block;height:100%;background:var(--teal)}
 </style></head>
 <body>
 <canvas id="conf" aria-hidden="true"></canvas>
@@ -217,6 +222,7 @@ html[data-fs="2"] body{font-size:22px}html[data-fs="2"] .q{font-size:28px}html[d
   <div class="tiles" id="tiles"></div>
   <p class="sm" id="dbProg"></p><div class="pg" style="height:14px"><i id="dbBar" style="width:0"></i></div>
   <p class="sm" id="dbTrend"></p><p class="sm"><b id="dbBest"></b></p>
+  <div id="dbGfx"></div>
   <h3 id="dbChartT"></h3><div id="dbChart"></div>
   <h3 id="dbStrongT"></h3><div class="weak" id="dbStrong"></div>
   <h3 id="dbNeedT"></h3><div class="weak" id="dbNeed"></div>
@@ -295,6 +301,7 @@ html[data-fs="2"] body{font-size:22px}html[data-fs="2"] .q{font-size:28px}html[d
 
 <section id="end" class="hide">
  <div class="card">
+  <div id="ring" style="text-align:center"></div>
   <div class="big" id="score" role="status" aria-live="polite"></div>
   <div class="grade" id="grade"></div>
   <p class="pct" style="text-align:center" id="endPct"></p>
@@ -402,7 +409,7 @@ const S={en:{
  chT:"Friend challenge",chTxt:(n,s)=>"A friend sent you "+n+" questions"+(s!=null?" and scored "+s+"/"+n:"")+". Try the same questions.",chGo:"Accept challenge",chal:"🤝 Challenge a friend (same questions)",
  chShare:(s,n,u)=>"I scored "+s+"/"+n+" on this quiz about the book “If a Banker Becomes a Doctor”. Can you beat me on the same questions? "+u,cmp:(f,y,n)=>"Friend: "+f+"/"+n+" · You: "+y+"/"+n,
  gT:"My certificates · saved on this phone only",gNone:"No certificate yet. Finish a quiz and type your name to create one.",del:"Delete",delQ:"Delete this certificate from this phone?",
- ft:"Free learning quiz. No login. Progress saved on this phone only.",dev:"Quiz developed by Anil Sharma, Former General Manager, Central Bank of India",upd:"Updated 27 December 2026 · Version 4.3.1",
+ ft:"Free learning quiz. No login. Progress saved on this phone only.",dev:"Quiz developed by Anil Sharma, Former General Manager, Central Bank of India",upd:"Updated 27 December 2026 · Version 4.4",
  cAch:"CERTIFICATE OF ACHIEVEMENT",cPar:"CERTIFICATE OF PARTICIPATION",cThis:"This is to certify that",cBody:"has completed the free learning quiz based on the book",
  cScore:(s,n,p,g)=>"Score: "+s+" / "+n+" ("+p+"%)  ·  Grade: "+g,cMode:m=>"Mode: "+m,cCh:c=>"Chapters covered: "+c,cDate:(d,id)=>"Date: "+d+"  ·  Certificate ID: "+id,
  cDis:"Free learning quiz. This certificate is not a professional or academic qualification.",cQR:"Scan to take the quiz",cName:"Your name",seal:["ACHIEVEMENT","PARTICIPATION"],sealT:"BOOK QUIZ",
@@ -431,7 +438,7 @@ hi:{
  chT:"मित्र की चुनौती",chTxt:(n,s)=>"आपके मित्र ने "+n+" प्रश्न भेजे हैं"+(s!=null?" और "+n+" में से "+s+" अंक पाए":"")+"। वही प्रश्न आज़माएँ।",chGo:"चुनौती स्वीकार करें",chal:"🤝 मित्र को चुनौती दें (वही प्रश्न)",
  chShare:(s,n,u)=>"मैंने पुस्तक “If a Banker Becomes a Doctor” पर इस क्विज़ में "+n+" में से "+s+" अंक पाए। क्या आप वही प्रश्न हल करके मुझे हरा सकते हैं? "+u,cmp:(f,y,n)=>"मित्र: "+f+"/"+n+" · आप: "+y+"/"+n,
  gT:"मेरे प्रमाणपत्र · केवल इसी फ़ोन में सहेजे",gNone:"अभी कोई प्रमाणपत्र नहीं। क्विज़ पूरा करके नाम लिखें।",del:"हटाएँ",delQ:"क्या यह प्रमाणपत्र इस फ़ोन से हटाएँ?",
- ft:"निःशुल्क शिक्षण क्विज़। लॉगिन नहीं। प्रगति केवल इसी फ़ोन में सहेजी जाती है।",dev:"क्विज़ विकासकर्ता: अनिल शर्मा, पूर्व महाप्रबंधक, सेंट्रल बैंक ऑफ़ इंडिया",upd:"अद्यतन: 27 दिसंबर 2026 · संस्करण 4.3.1",
+ ft:"निःशुल्क शिक्षण क्विज़। लॉगिन नहीं। प्रगति केवल इसी फ़ोन में सहेजी जाती है।",dev:"क्विज़ विकासकर्ता: अनिल शर्मा, पूर्व महाप्रबंधक, सेंट्रल बैंक ऑफ़ इंडिया",upd:"अद्यतन: 27 दिसंबर 2026 · संस्करण 4.4",
  cAch:"उपलब्धि प्रमाणपत्र",cPar:"भागीदारी प्रमाणपत्र",cThis:"प्रमाणित किया जाता है कि",cBody:"ने पुस्तक पर आधारित निःशुल्क शिक्षण क्विज़ पूरा किया",
  cScore:(s,n,p,g)=>"अंक: "+s+" / "+n+" ("+p+"%)  ·  श्रेणी: "+g,cMode:m=>"प्रकार: "+m,cCh:c=>"शामिल अध्याय: "+c,cDate:(d,id)=>"दिनांक: "+d+"  ·  प्रमाणपत्र क्रमांक: "+id,
  cDis:"निःशुल्क शिक्षण क्विज़। यह प्रमाणपत्र कोई व्यावसायिक या शैक्षणिक योग्यता नहीं है।",cQR:"क्विज़ खेलने के लिए स्कैन करें",cName:"आपका नाम",seal:["उपलब्धि","भागीदारी"],sealT:"पुस्तक क्विज़",
@@ -670,7 +677,7 @@ function finish(){stopTimer();show('end');rvMode='wrong';const n=qs.length,p=Mat
  try{$('pname').value=ST.get('name','')}catch(e){}renderEnd();updPrev()}
 function renderEnd(){const s=t(),n=qs.length,p=Math.round(sc/n*100);
  $('score').textContent=sc+' / '+n;$('grade').textContent=grade(p);$('endPct').textContent=s.modeName[mode-1]+' · '+p+'%';
-if(typeof renderPad==='function')renderPad();const un=rows.filter(r=>r.k<0).length;$('anl').textContent=s.an(rows.length-un,sc,rows.length-un-sc,un);$('cmpl').textContent=s.complete;$('chal').classList.toggle('hide',qs.length>50);
+if(typeof renderPad==='function')renderPad();if(typeof renderRing==='function')renderRing();const un=rows.filter(r=>r.k<0).length;$('anl').textContent=s.an(rows.length-un,sc,rows.length-un-sc,un);$('cmpl').textContent=s.complete;$('chal').classList.toggle('hide',qs.length>50);
  $('cmp').textContent=(mode===7&&friendScore!=null)?s.cmp(friendScore,sc,n):'';
  $('wkT').textContent=s.weak;const by={};rows.filter(r=>!r.right).forEach(r=>by[r.q.ch]=(by[r.q.ch]||0)+1);
  const ks=Object.keys(by).sort((a,b)=>a-b);$('weak').innerHTML=ks.length?ks.map(c=>'<span class="chip">'+s.wk(c,by[c])+'</span>').join(''):'<span>'+s.noWeak+'</span>';
@@ -869,6 +876,25 @@ function balloons(){try{
 function fxLabel(){return (ST.get('fx',1)===0?(L?'🎈 सजावट: बंद':'🎈 Celebration: Off'):(L?'🎈 सजावट: चालू':'🎈 Celebration: On'))}
 function fxInit(){const b=$('fxBtn');if(!b)return;b.textContent=fxLabel();b.setAttribute('aria-pressed',ST.get('fx',1)!==0)}
 $('fxBtn').onclick=()=>{ST.set('fx',ST.get('fx',1)===0?1:0);fxInit()};
+/* v4.4 graphics: score ring, chapter map, book-vs-practical bars, 7-day activity */
+const GT=[{ring:["Correct","Wrong","Skipped"],map:"Chapter map (book questions)",mapK:["Not tried","Below 60%","60% or more"],bp:"Book vs Practical accuracy",bk:"Book",pr:"Practical",none:"not tried yet",wk:"Last 7 days: questions answered",today:"Today"},
+{ring:["सही","ग़लत","छोड़े"],map:"अध्याय मानचित्र (पुस्तक के प्रश्न)",mapK:["अभी नहीं","60% से कम","60% या अधिक"],bp:"पुस्तक बनाम प्रैक्टिकल सटीकता",bk:"पुस्तक",pr:"प्रैक्टिकल",none:"अभी प्रयास नहीं",wk:"पिछले 7 दिन: दिए गए उत्तर",today:"आज"}];
+function ringSvg(p,ok,bad,sk){const R=54,C=2*Math.PI*R,T=Math.max(1,ok+bad+sk),seg=[[ok,'var(--ok)'],[bad,'#b3261e'],[sk,'var(--line)']];let off=0,s='<svg viewBox="0 0 140 140" width="150" height="150" role="img" aria-label="'+p+'%"><circle cx="70" cy="70" r="'+R+'" fill="none" stroke="var(--line)" stroke-width="14"/>';
+ seg.forEach(x=>{if(x[0]>0){const l=x[0]/T*C;s+='<circle cx="70" cy="70" r="'+R+'" fill="none" stroke="'+x[1]+'" stroke-width="14" stroke-dasharray="'+l.toFixed(1)+' '+(C-l).toFixed(1)+'" stroke-dashoffset="'+(-off).toFixed(1)+'" transform="rotate(-90 70 70)"/>';off+=l}});
+ return s+'<text x="70" y="78" text-anchor="middle" font-size="28" font-weight="800" fill="var(--navy)">'+p+'%</text></svg>'}
+function renderRing(){const el=$('ring');if(!el||!cur)return;const g=GT[L?1:0],un=rows.filter(r=>r.k<0).length,bad=rows.length-un-sc;
+ el.innerHTML=ringSvg(cur.p,sc,Math.max(0,bad),un)+'<div class="sm" style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;font-size:15px"><span>🟢 '+g.ring[0]+' '+sc+'</span><span>🔴 '+g.ring[1]+' '+Math.max(0,bad)+'</span>'+(un?'<span>⚪ '+g.ring[2]+' '+un+'</span>':'')+'</div>'}
+function renderGfx(){const el=$('dbGfx');if(!el)return;const g=GT[L?1:0],cs=chStats();
+ let h='<h3>'+g.map+'</h3><div class="cmap" role="img" aria-label="'+g.map+'">';
+ for(let c=1;c<=35;c++){const o=cs[c],cl=!o.a?'n':(o.k/o.a>=.6?'g':'a');h+='<span class="'+cl+'">'+c+'</span>'}
+ h+='</div><div class="sm cmk"><span><i class="n"></i>'+g.mapK[0]+'</span><span><i class="a"></i>'+g.mapK[1]+'</span><span><i class="g"></i>'+g.mapK[2]+'</span></div>';
+ const acc=arr=>{let a=0,k=0;arr.forEach(q=>{const x=stat[q.id];if(x){a+=x.a;k+=x.c}});return a?Math.round(k/a*100):null};
+ h+='<h3>'+g.bp+'</h3>';[[g.bk,acc(DATA)],[g.pr,acc(PRAC)]].forEach(r=>{h+='<div class="bpr"><span>'+r[0]+'</span><div class="bpb"><i style="width:'+(r[1]||0)+'%"></i></div><b>'+(r[1]==null?'–':r[1]+'%')+'</b></div>'});
+ const days=[];for(let k=6;k>=0;k--){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-k);days.push({d,n:0})}
+ hist.forEach(r=>{const d=new Date(r.ts);d.setHours(0,0,0,0);const x=days.find(y=>y.d.getTime()===d.getTime());if(x)x.n+=(r.n||0)});
+ const mx=Math.max(10,...days.map(x=>x.n));h+='<h3>'+g.wk+'</h3><svg viewBox="0 0 350 96" role="img" aria-label="'+g.wk+'">';
+ days.forEach((x,k)=>{const bh=x.n?Math.max(4,Math.round(x.n/mx*56)):2,bx=12+k*48;h+='<rect x="'+bx+'" y="'+(66-bh)+'" width="34" height="'+bh+'" rx="3" fill="'+(x.n?'var(--teal)':'var(--line)')+'"/>'+(x.n?'<text class="gtx" x="'+(bx+17)+'" y="'+(62-bh)+'" text-anchor="middle">'+x.n+'</text>':'')+'<text class="gtx" x="'+(bx+17)+'" y="84" text-anchor="middle">'+(k===6?g.today:x.d.toLocaleDateString(L?'hi-IN':'en-IN',{weekday:'short'}))+'</text>'});
+ el.innerHTML=h+'</svg>'}
 /* v4: dashboard, hub, revision, feedback, help, scorecard, PWA */
 (function seed(){if(Object.keys(stat).length)return;let any=false;for(const c in doneCh)doneCh[c].forEach(id=>{stat[id]=stat[id]||{a:1,c:0,b:-1,d:0};any=true});for(const c in mast)mast[c].forEach(id=>{(stat[id]=stat[id]||{a:1,c:0,b:-1,d:0}).c=1;any=true});weak.forEach(id=>{const x=stat[id]=stat[id]||{a:1,c:0,b:-1,d:0};x.b=0;x.d=Date.now();any=true});if(any)ST.set('stat',stat)})();
 const fmtD=ts=>new Date(ts).toLocaleDateString(L?'hi-IN':'en-IN',{day:'numeric',month:'short',year:'numeric'});
@@ -880,7 +906,7 @@ function renderDash(){const s=t(),cs=chStats();let A=0,K=0,M=0;DATA.forEach(q=>{
  let tr=null;if(hist.length>=4){const av=a=>a.reduce((x,r)=>x+r.p,0)/a.length,rc=hist.slice(-3),pv=hist.slice(-6,-3);tr=Math.round(av(rc)-av(pv))}$('dbTrend').textContent=s.dbTrend(tr);
  $('dbBest').textContent=hist.length?s.dbBest(Math.max(...hist.map(r=>r.p))):'';
  $('dbChartT').textContent=s.dbChart;let g='<svg viewBox="0 0 350 84" role="img" aria-label="'+s.dbChart+'">';for(let c=1;c<=35;c++){const o=cs[c],x=6+(c-1)*9.8,h=o.a?Math.max(3,Math.round(o.k/o.a*56)):3,col=!o.a?'var(--line)':(o.k/o.a>=.6?'var(--teal)':'var(--am)');g+='<rect x="'+x+'" y="'+(62-h)+'" width="7.5" height="'+h+'" rx="1.5" fill="'+col+'"/>';if(c%5==0||c==1)g+='<text class="gtx" x="'+(x+3.7)+'" y="76" text-anchor="middle">'+c+'</text>'}g+='</svg>';$('dbChart').innerHTML=g;
- $('dbStrongT').textContent=s.dbStrong;$('dbNeedT').textContent=s.dbNeed;
+ renderGfx();$('dbStrongT').textContent=s.dbStrong;$('dbNeedT').textContent=s.dbNeed;
  const st=[],nd=[];for(let c=1;c<=35;c++){const o=cs[c];if(o.a>=3&&o.k/o.a>=.8)st.push(c);if(o.a>=2&&o.k/o.a<.6)nd.push(c)}
  const chips=(a,w)=>a.length?a.map(c=>'<span class="chip">'+s.chap+' '+c+' · '+Math.round(cs[c].k/cs[c].a*100)+'%</span>').join(''):'<span>'+s.dbNone+'</span>';$('dbStrong').innerHTML=chips(st);$('dbNeed').innerHTML=chips(nd);
  $('dbHistT').textContent=s.dbHist;$('dbHist').innerHTML=hist.length?hist.slice(-6).reverse().map(r=>'<div class="hl">'+fmtD(r.ts)+' · '+(s.modeName[r.m-1]||'')+' · <b>'+r.s+'/'+r.n+' ('+r.p+'%)</b></div>').join(''):'<p class="sm">'+s.hNone+'</p>';
@@ -933,7 +959,7 @@ $('fbBack').onclick=()=>{if(fbFrom==='play'&&qs.length){show('play')}else{show('
 let fbText='';
 $('fbMake').onclick=()=>{const s=t(),txt=$('fbMsg').value.trim(),qid=$('fbQ').value.trim();if(!txt){msg('fbMsgS',s.fbEmpty);return}
  const ty=[s.fbT1,s.fbT2,s.fbT3,s.fbT4][fbType],qq=qid&&QBY(+qid);
- fbText=s.fbHead+'\n'+ty+'\nApp: If a Banker Becomes a Doctor – Book Quiz (v4.3.1)\n'+(L?'Language: Hindi':'Language: English')+'\n'+(qid?'Question ID: '+qid+(qq?' (Chapter '+qq.ch+')':'')+'\n':'')+txt;
+ fbText=s.fbHead+'\n'+ty+'\nApp: If a Banker Becomes a Doctor – Book Quiz (v4.4)\n'+(L?'Language: Hindi':'Language: English')+'\n'+(qid?'Question ID: '+qid+(qq?' (Chapter '+qq.ch+')':'')+'\n':'')+txt;
  $('fbOut').textContent=fbText;$('fbOut').classList.remove('hide');$('fbRow').classList.remove('hide');msg('fbMsgS','')};
 $('fbShare').onclick=async()=>{try{if(navigator.share){await navigator.share({title:t().fbHead,text:fbText});return}}catch(e){if(e&&e.name==='AbortError')return}try{await navigator.clipboard.writeText(fbText);msg('fbMsgS',t().fbCopied)}catch(e){prompt(t().fbCopied,fbText)}};
 $('fbCopy').onclick=async()=>{try{await navigator.clipboard.writeText(fbText);msg('fbMsgS',t().fbCopied)}catch(e){prompt(t().fbCopied,fbText)}};
