@@ -1,5 +1,18 @@
+# Changelog
+
+## v4.2 (27 December 2026) — service worker cache `bdq-v4-3`
+- Version number now shown in the footer ("Updated 27 December 2026 · Version 4.2"), in the feedback report header and in the PDFs.
+- New: Calculation Lab (sliders for MPBF Methods I and II, DSCR with a fall-in-cash test, drawing power, seasonal cash-budget peak, turnover method). Marked illustrative; real limits follow the bank's current policy and RBI instructions.
+- New: Prescription Pad on the result screen (weak chapters as diagnosis, three actions, review date; shareable or downloadable image).
+- New: Clinic Rounds (mode 18): the same 10 questions (5 book + 5 practical) for everyone in a given ISO week; best score kept on the phone.
+- Daily 5 is now 4 book + 1 practical. Weak chapters and the Weak-topic quiz now count Practical items too.
+- Certificate and scorecard show a tier: OPD (up to 10 questions), Ward Round (11 to 50), Full Clinic (more than 50).
+- Timer label now says 45 seconds, 90 for calculation questions.
+- Practical options: "only/केवल" cue removed from wrong options (one natural "only" remains in a correct option; four Hindi meaning-critical "not just" forms).
+- Not done: Borrower's Mirror; Hindi Doctor's Prescriptions after wrong practical answers; chapter titles (these wait for K. K. Gupta).
+
 # Change log
-## 26 December 2026 (v4)
+## 26 December 2026 (v4) — SUPERSEDED: the count of 114 below is out of date; current build is 143 practical + 12 case steps (see v4.1 and v4.2)
 - Home screen, dashboard, revision due list, feedback, help, About the authors, font-size control, install button.
 - Practical Clinic: 114 situations (89 practical + 25 leadership/empathy), spoken correct answer and reason after a wrong answer.
 - Calculation questions: MPBF Methods I and II, turnover method, DSCR, TOL/TNW, cash budget, drawing power, project cost.
