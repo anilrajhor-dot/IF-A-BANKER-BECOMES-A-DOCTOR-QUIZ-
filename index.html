@@ -171,6 +171,16 @@ html[data-fs="2"] body{font-size:22px}html[data-fs="2"] .q{font-size:28px}html[d
 .lbres{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dashed var(--line,#c9d1d8);font-size:15px}.lbres b{font-size:16px}.lbres.good b{color:#13702f}.lbres.warn b{color:#b3261e}
 .lbbar{height:8px;background:rgba(0,0,0,.08);border-radius:5px;overflow:hidden;margin:4px 0}.lbbar i{display:block;height:100%}.lbm{margin:8px 0;padding:6px 8px;border:1px solid var(--line,#c9d1d8);border-radius:8px}.lbcb>div{display:grid;grid-template-columns:34px 1fr 52px;gap:6px;align-items:center}.lbcb b{text-align:right;font-size:14px}.lbcb small{font-size:14px}
 #padBody ol{margin:4px 0 8px 18px;padding:0}#padBody li{margin:4px 0}
+
+#balloonLayer{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:60}
+.bln{position:absolute;bottom:-90px;border-radius:50% 50% 48% 48%;opacity:.92;box-shadow:inset -6px -8px 12px rgba(0,0,0,.18),inset 6px 6px 10px rgba(255,255,255,.35);animation:blnUp 3.2s ease-in forwards}
+.bln::after{content:"";position:absolute;left:50%;top:100%;width:1px;height:34px;background:rgba(0,0,0,.35)}
+@keyframes blnUp{0%{transform:translate(0,0)}50%{transform:translate(var(--dx),-45vh)}100%{transform:translate(calc(var(--dx)*-1),-115vh);opacity:.85}}
+@media (prefers-reduced-motion:reduce){.bln{animation:none;display:none}}
+
+.praise{position:absolute;left:50%;top:30%;transform:translate(-50%,0);background:#12293f;color:#fff;border:3px solid #f0c24a;border-radius:40px;padding:12px 26px;font-size:28px;font-weight:800;white-space:nowrap;box-shadow:0 8px 24px rgba(0,0,0,.35);animation:praiseIn 2.1s ease-out forwards}
+@keyframes praiseIn{0%{opacity:0;transform:translate(-50%,20px) scale(.6)}15%{opacity:1;transform:translate(-50%,0) scale(1.08)}25%{transform:translate(-50%,0) scale(1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-20px) scale(1)}}
+@media (prefers-reduced-motion:reduce){.praise{animation:praiseFade 2s forwards}@keyframes praiseFade{0%,80%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,0)}}}
 </style></head>
 <body>
 <canvas id="conf" aria-hidden="true"></canvas>
@@ -230,7 +240,7 @@ html[data-fs="2"] body{font-size:22px}html[data-fs="2"] .q{font-size:28px}html[d
 
  <div class="card"><h2 id="abT"></h2><div id="abL"></div></div>
 
- <div class="card"><button class="btn alt block" id="labBtn"></button></div>
+ <div class="card"><button class="btn alt block" id="labBtn"></button><button class="btn alt block" id="fxBtn" style="margin-top:8px"></button></div>
  <div class="card"><div class="t2"><button class="btn alt" id="hpBtn"></button><button class="btn alt" id="fbBtn"></button></div></div>
 
  <div class="card"><h2 id="bkT"></h2><p id="bkTxt" class="sm"></p>
@@ -392,7 +402,7 @@ const S={en:{
  chT:"Friend challenge",chTxt:(n,s)=>"A friend sent you "+n+" questions"+(s!=null?" and scored "+s+"/"+n:"")+". Try the same questions.",chGo:"Accept challenge",chal:"🤝 Challenge a friend (same questions)",
  chShare:(s,n,u)=>"I scored "+s+"/"+n+" on this quiz about the book “If a Banker Becomes a Doctor”. Can you beat me on the same questions? "+u,cmp:(f,y,n)=>"Friend: "+f+"/"+n+" · You: "+y+"/"+n,
  gT:"My certificates · saved on this phone only",gNone:"No certificate yet. Finish a quiz and type your name to create one.",del:"Delete",delQ:"Delete this certificate from this phone?",
- ft:"Free learning quiz. No login. Progress saved on this phone only.",dev:"Quiz developed by Anil Sharma, Former General Manager, Central Bank of India",upd:"Updated 27 December 2026 · Version 4.2.1",
+ ft:"Free learning quiz. No login. Progress saved on this phone only.",dev:"Quiz developed by Anil Sharma, Former General Manager, Central Bank of India",upd:"Updated 27 December 2026 · Version 4.3.1",
  cAch:"CERTIFICATE OF ACHIEVEMENT",cPar:"CERTIFICATE OF PARTICIPATION",cThis:"This is to certify that",cBody:"has completed the free learning quiz based on the book",
  cScore:(s,n,p,g)=>"Score: "+s+" / "+n+" ("+p+"%)  ·  Grade: "+g,cMode:m=>"Mode: "+m,cCh:c=>"Chapters covered: "+c,cDate:(d,id)=>"Date: "+d+"  ·  Certificate ID: "+id,
  cDis:"Free learning quiz. This certificate is not a professional or academic qualification.",cQR:"Scan to take the quiz",cName:"Your name",seal:["ACHIEVEMENT","PARTICIPATION"],sealT:"BOOK QUIZ",
@@ -421,7 +431,7 @@ hi:{
  chT:"मित्र की चुनौती",chTxt:(n,s)=>"आपके मित्र ने "+n+" प्रश्न भेजे हैं"+(s!=null?" और "+n+" में से "+s+" अंक पाए":"")+"। वही प्रश्न आज़माएँ।",chGo:"चुनौती स्वीकार करें",chal:"🤝 मित्र को चुनौती दें (वही प्रश्न)",
  chShare:(s,n,u)=>"मैंने पुस्तक “If a Banker Becomes a Doctor” पर इस क्विज़ में "+n+" में से "+s+" अंक पाए। क्या आप वही प्रश्न हल करके मुझे हरा सकते हैं? "+u,cmp:(f,y,n)=>"मित्र: "+f+"/"+n+" · आप: "+y+"/"+n,
  gT:"मेरे प्रमाणपत्र · केवल इसी फ़ोन में सहेजे",gNone:"अभी कोई प्रमाणपत्र नहीं। क्विज़ पूरा करके नाम लिखें।",del:"हटाएँ",delQ:"क्या यह प्रमाणपत्र इस फ़ोन से हटाएँ?",
- ft:"निःशुल्क शिक्षण क्विज़। लॉगिन नहीं। प्रगति केवल इसी फ़ोन में सहेजी जाती है।",dev:"क्विज़ विकासकर्ता: अनिल शर्मा, पूर्व महाप्रबंधक, सेंट्रल बैंक ऑफ़ इंडिया",upd:"अद्यतन: 27 दिसंबर 2026 · संस्करण 4.2.1",
+ ft:"निःशुल्क शिक्षण क्विज़। लॉगिन नहीं। प्रगति केवल इसी फ़ोन में सहेजी जाती है।",dev:"क्विज़ विकासकर्ता: अनिल शर्मा, पूर्व महाप्रबंधक, सेंट्रल बैंक ऑफ़ इंडिया",upd:"अद्यतन: 27 दिसंबर 2026 · संस्करण 4.3.1",
  cAch:"उपलब्धि प्रमाणपत्र",cPar:"भागीदारी प्रमाणपत्र",cThis:"प्रमाणित किया जाता है कि",cBody:"ने पुस्तक पर आधारित निःशुल्क शिक्षण क्विज़ पूरा किया",
  cScore:(s,n,p,g)=>"अंक: "+s+" / "+n+" ("+p+"%)  ·  श्रेणी: "+g,cMode:m=>"प्रकार: "+m,cCh:c=>"शामिल अध्याय: "+c,cDate:(d,id)=>"दिनांक: "+d+"  ·  प्रमाणपत्र क्रमांक: "+id,
  cDis:"निःशुल्क शिक्षण क्विज़। यह प्रमाणपत्र कोई व्यावसायिक या शैक्षणिक योग्यता नहीं है।",cQR:"क्विज़ खेलने के लिए स्कैन करें",cName:"आपका नाम",seal:["उपलब्धि","भागीदारी"],sealT:"पुस्तक क्विज़",
@@ -631,7 +641,7 @@ function submitAns(k){if(done)return;stopTimer();const q=qs[i],right=k===q.a;don
  renderQ(true);if($('auto').checked){const s=t();say(right?s.ok+'. '+q.w[L]:s.bad+'. '+s.ans+' '+LET[q.a]+'. '+q.o[L][q.a].replace(/[.?!।]+$/,'')+'. '+s.why+': '+q.w[L])}
  if(!right&&!$('auto').checked&&$('spk').checked){const s2=t(),px=eff()==='px';say((k<0?s2.tmUp+' ':'')+s2.bad+'. '+(px?s2.pxAns:s2.ans)+': '+LET[q.a]+'. '+q.o[L][q.a].replace(/[.?!।]+$/,'')+'. '+(px?s2.pxWhy(q.ch):s2.why)+': '+q.w[L])}
  $('fb').scrollIntoView({behavior:'smooth',block:'nearest'})}
-function showFb(){const q=qs[i],s=t(),r=rows[rows.length-1];const right=r&&r.right;
+function showFb(){const q=qs[i],s=t(),r=rows[rows.length-1];const right=r&&r.right;if(right&&typeof balloons==='function')balloons();
  [...$('opts').children].forEach((b,j)=>{b.disabled=true;if(j===q.a){b.classList.add('ok');b.lastChild.textContent='✓ '+q.o[L][j]}else if(r&&j===r.k){b.classList.add('bad');b.lastChild.textContent='✗ '+q.o[L][j]}});const dx=eff()==='dx',px=eff()==='px';
  const f=$('fb');f.classList.remove('hide');
  const yours=r&&r.k<0?'<p><b>'+s.yours+':</b> '+s.noAns+'. '+s.tmUp+'</p>':'<p><b>'+s.yours+':</b> '+LET[r.k]+'. '+esc(q.o[L][r.k])+'</p>';
@@ -841,6 +851,24 @@ function renderLab(){const s=xt();$('labT').textContent=s.labT;$('labBack').text
  h+='<div class="card"><h2>'+s.c5+'</h2>'+sl('l5a',s.c5s,0,500,5,D.c5.s)+'<div id="l5r"></div><p class="sm">'+s.c5n+'</p></div>';
  $('labBody').innerHTML=h;$('labBody').querySelectorAll('input[type=range]').forEach(i=>i.oninput=labCalc);labCalc()}
 $('labBtn').onclick=()=>{renderLab();show('lab')};$('labBack').onclick=()=>show('home');
+
+/* ---------- Balloons on a correct answer (v4.3) ---------- */
+const PRAISE=[["Excellent! 🎉","Well done! 👏","Correct! ⭐","Brilliant! 🌟","Spot on! 🎯"],["शाबाश! 🎉","बहुत बढ़िया! 👏","सही जवाब! ⭐","उत्कृष्ट! 🌟","एकदम सही! 🎯"]];
+function balloons(){try{
+ if(ST.get('fx',1)===0)return;
+ const calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+ let h=document.getElementById('balloonLayer');if(!h){h=document.createElement('div');h.id='balloonLayer';h.setAttribute('aria-hidden','true');document.body.appendChild(h)}
+ const old=h.querySelector('.praise');if(old)old.remove();
+ const pr=document.createElement('div');pr.className='praise';const P=PRAISE[L?1:0];pr.textContent=P[(typeof i==='number'?i:0)===0?0:Math.floor(Math.random()*P.length)];h.appendChild(pr);setTimeout(()=>pr.remove(),2200);
+ if(calm)return;
+ const cols=['#e53935','#fb8c00','#fdd835','#43a047','#1e88e5','#8e24aa','#d81b60'];
+ const n=9;for(let k=0;k<n;k++){const b=document.createElement('span');b.className='bln';const sz=34+Math.random()*22;
+  b.style.cssText='left:'+(4+Math.random()*88)+'%;width:'+sz+'px;height:'+sz*1.25+'px;background:'+cols[k%cols.length]+';animation-duration:'+(2.6+Math.random()*1.6)+'s;animation-delay:'+(Math.random()*0.5)+'s;--dx:'+(Math.random()*60-30)+'px';
+  h.appendChild(b);setTimeout(()=>b.remove(),5000)}
+}catch(e){}}
+function fxLabel(){return (ST.get('fx',1)===0?(L?'🎈 सजावट: बंद':'🎈 Celebration: Off'):(L?'🎈 सजावट: चालू':'🎈 Celebration: On'))}
+function fxInit(){const b=$('fxBtn');if(!b)return;b.textContent=fxLabel();b.setAttribute('aria-pressed',ST.get('fx',1)!==0)}
+$('fxBtn').onclick=()=>{ST.set('fx',ST.get('fx',1)===0?1:0);fxInit()};
 /* v4: dashboard, hub, revision, feedback, help, scorecard, PWA */
 (function seed(){if(Object.keys(stat).length)return;let any=false;for(const c in doneCh)doneCh[c].forEach(id=>{stat[id]=stat[id]||{a:1,c:0,b:-1,d:0};any=true});for(const c in mast)mast[c].forEach(id=>{(stat[id]=stat[id]||{a:1,c:0,b:-1,d:0}).c=1;any=true});weak.forEach(id=>{const x=stat[id]=stat[id]||{a:1,c:0,b:-1,d:0};x.b=0;x.d=Date.now();any=true});if(any)ST.set('stat',stat)})();
 const fmtD=ts=>new Date(ts).toLocaleDateString(L?'hi-IN':'en-IN',{day:'numeric',month:'short',year:'numeric'});
@@ -865,7 +893,7 @@ function renderHome(){const s=t();$('intro').textContent=s.intro;$('goStart').te
  renderDash();$('goRev').textContent=s.rvBtn(dueIds().length);
  $('fsT').textContent=s.fs;$('fsRow').innerHTML='';s.fsL.forEach((x,k)=>{const b=document.createElement('button');b.textContent=x;b.setAttribute('aria-pressed',fs===k);b.setAttribute('aria-label',s.fs+' '+x);b.onclick=()=>{fs=k;ST.set('fs',k);document.documentElement.setAttribute('data-fs',k);renderHome()};$('fsRow').appendChild(b)});
  $('abT').textContent=s.abT;$('abL').innerHTML=s.abTxt.map(x=>'<p class="sm">'+esc(x)+'</p>').join('');
- $('hpBtn').textContent=s.hpBtn;$('fbBtn').textContent=s.fbBtn;$('labBtn').textContent=xt().labBtn;
+ $('hpBtn').textContent=s.hpBtn;$('fbBtn').textContent=s.fbBtn;$('labBtn').textContent=xt().labBtn;fxInit();
  $('hpT').textContent=s.hpT;$('hpL').innerHTML=s.hp.map(x=>'<li>'+esc(x)+'</li>').join('');
  $('hpBack').textContent=s.back2;$('hubBack').textContent=s.back2;$('rvBack').textContent=s.back2;$('fbBack').textContent=s.back2;
  renderHub();renderRev();renderFbStatic();
@@ -905,7 +933,7 @@ $('fbBack').onclick=()=>{if(fbFrom==='play'&&qs.length){show('play')}else{show('
 let fbText='';
 $('fbMake').onclick=()=>{const s=t(),txt=$('fbMsg').value.trim(),qid=$('fbQ').value.trim();if(!txt){msg('fbMsgS',s.fbEmpty);return}
  const ty=[s.fbT1,s.fbT2,s.fbT3,s.fbT4][fbType],qq=qid&&QBY(+qid);
- fbText=s.fbHead+'\n'+ty+'\nApp: If a Banker Becomes a Doctor – Book Quiz (v4.2.1)\n'+(L?'Language: Hindi':'Language: English')+'\n'+(qid?'Question ID: '+qid+(qq?' (Chapter '+qq.ch+')':'')+'\n':'')+txt;
+ fbText=s.fbHead+'\n'+ty+'\nApp: If a Banker Becomes a Doctor – Book Quiz (v4.3.1)\n'+(L?'Language: Hindi':'Language: English')+'\n'+(qid?'Question ID: '+qid+(qq?' (Chapter '+qq.ch+')':'')+'\n':'')+txt;
  $('fbOut').textContent=fbText;$('fbOut').classList.remove('hide');$('fbRow').classList.remove('hide');msg('fbMsgS','')};
 $('fbShare').onclick=async()=>{try{if(navigator.share){await navigator.share({title:t().fbHead,text:fbText});return}}catch(e){if(e&&e.name==='AbortError')return}try{await navigator.clipboard.writeText(fbText);msg('fbMsgS',t().fbCopied)}catch(e){prompt(t().fbCopied,fbText)}};
 $('fbCopy').onclick=async()=>{try{await navigator.clipboard.writeText(fbText);msg('fbMsgS',t().fbCopied)}catch(e){prompt(t().fbCopied,fbText)}};

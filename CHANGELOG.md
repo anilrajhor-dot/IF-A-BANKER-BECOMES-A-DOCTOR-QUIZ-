@@ -1,5 +1,14 @@
 # Changelog
 
+## v4.3.1 (27 December 2026) — service worker cache `bdq-v4-6`
+- Correct answer now also shows a praise badge ("Excellent!", "Well done!", "Correct!", "Brilliant!", "Spot on!"; Hindi: शाबाश!, बहुत बढ़िया! and others) along with the floating balloons. The first question of a quiz always says "Excellent!".
+- Phones set to "reduce motion" get the praise badge without the moving balloons.
+- New home-screen button "Celebration: On/Off" to switch the effect off.
+- No question, answer or calculation changed.
+
+## v4.3 (27 December 2026) — cache `bdq-v4-5`
+- Coloured balloons float up after every correct answer (skipped on "reduce motion").
+
 ## v4.2.1 (27 December 2026) — service worker cache `bdq-v4-4`
 - Case Studies: the "only/केवल" cue removed from 11 wrong options (options only; questions, answers and calculations unchanged).
 - Calculation Lab: drawing-power note added (before deducting unpaid stock creditors, as per bank policy; may overstate).
