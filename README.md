@@ -10,14 +10,14 @@ Quiz developed by Anil Sharma, Former General Manager, Central Bank of India. No
 |---|---|
 | index.html | The whole app (questions, Hindi/English text, certificate, scorecard) |
 | manifest.json | Lets the app be installed on a phone |
-| sw.js | Offline support (cache name `bdq-v4-1`; change the number when you re-upload a big update) |
+| sw.js | Offline support (cache name `bdq-v4-2`; change the number when you re-upload a big update) |
 | icon-192.png, icon-512.png, icon-512-maskable.png, apple-touch-icon.png | App icons |
 | Banker_Doctor_Quiz_Hero.jpg | Home-screen image and share preview |
 
 ## What is inside
 - 105 book questions (never changed by later updates).
-- 114 Practical Clinic situations, including calculation and leadership/empathy items. Written for the app from the book's lessons; **not book text**; awaiting author review.
-- 3 Case Studies (12 linked questions): term loan, seasonal cash budget, a borrower in stress.
+- 143 Practical Clinic situations, including calculation and leadership/empathy items. Written for the app from the book's lessons; **not book text**; awaiting author review.
+- 3 Case Studies (12 linked steps, counted separately from the 143): term loan, seasonal cash budget, a borrower in stress.
 - After a wrong practical answer the app shows the chapter's Doctor's Prescription from the book (English).
 - Modes: Quick, Chapter, Full test, Daily 5, Weak-area, Revision due, Doctor's Diagnosis, Friend challenge, Practical, Leadership & Empathy, Case Studies, Mixed.
 
