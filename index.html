@@ -247,6 +247,7 @@ html[data-fs="2"] body{font-size:22px}html[data-fs="2"] .q{font-size:28px}html[d
  <div class="card"><h2 id="abT"></h2><div id="abL"></div></div>
 
  <div class="card"><button class="btn alt block" id="labBtn"></button><button class="btn alt block" id="fxBtn" style="margin-top:8px"></button></div>
+ <div class="card"><a class="btn gold block" id="fcLink" target="_blank" rel="noopener" href="financial-calculator.html" style="text-decoration:none;text-align:center"></a><p class="sm" id="fcNote"></p></div>
  <div class="card"><div class="t2"><button class="btn alt" id="hpBtn"></button><button class="btn alt" id="fbBtn"></button></div></div>
 
  <div class="card"><h2 id="bkT"></h2><p id="bkTxt" class="sm"></p>
@@ -273,7 +274,7 @@ html[data-fs="2"] body{font-size:22px}html[data-fs="2"] .q{font-size:28px}html[d
  <p class="note" id="fbNote"></p><p class="note" id="fbMsgS" role="status"></p>
  <div style="margin-top:12px"><button class="btn red block" id="fbBack"></button></div></div></section>
 
-<section id="lab" class="hide"><div class="card"><h2 id="labT"></h2><p class="sm" id="labNote"></p><button class="btn alt" id="labBack"></button></div><div id="labBody"></div></section>
+<section id="lab" class="hide"><div class="card"><h2 id="labT"></h2><p class="sm" id="labNote"></p><button class="btn alt" id="labBack"></button></div><div id="labBody"></div><div class="card"><a class="btn gold block" id="fcLink2" target="_blank" rel="noopener" href="financial-calculator.html" style="text-decoration:none;text-align:center"></a><p class="sm" id="fcNote2"></p></div></section>
 <section id="help" class="hide"><div class="card"><h2 id="hpT"></h2><ol id="hpL" class="hpl"></ol><div style="margin-top:12px"><button class="btn red block" id="hpBack"></button></div></div></section>
 
 <section id="pick" class="hide"><div class="card"><h2 id="pTitle"></h2><p class="sm" id="pNote"></p><div class="gal" id="gal"></div><div style="margin-top:12px"><button class="btn red block" id="pBack"></button></div></div></section>
@@ -409,7 +410,7 @@ const S={en:{
  chT:"Friend challenge",chTxt:(n,s)=>"A friend sent you "+n+" questions"+(s!=null?" and scored "+s+"/"+n:"")+". Try the same questions.",chGo:"Accept challenge",chal:"🤝 Challenge a friend (same questions)",
  chShare:(s,n,u)=>"I scored "+s+"/"+n+" on this quiz about the book “If a Banker Becomes a Doctor”. Can you beat me on the same questions? "+u,cmp:(f,y,n)=>"Friend: "+f+"/"+n+" · You: "+y+"/"+n,
  gT:"My certificates · saved on this phone only",gNone:"No certificate yet. Finish a quiz and type your name to create one.",del:"Delete",delQ:"Delete this certificate from this phone?",
- ft:"Free learning quiz. No login. Progress saved on this phone only.",dev:"Quiz developed by Anil Sharma, Former General Manager, Central Bank of India",upd:"Updated 27 December 2026 · Version 4.4",
+ ft:"Free learning quiz. No login. Progress saved on this phone only.",dev:"Quiz developed by Anil Sharma, Former General Manager, Central Bank of India",upd:"Updated 27 December 2026 · Version 4.5.2",
  cAch:"CERTIFICATE OF ACHIEVEMENT",cPar:"CERTIFICATE OF PARTICIPATION",cThis:"This is to certify that",cBody:"has completed the free learning quiz based on the book",
  cScore:(s,n,p,g)=>"Score: "+s+" / "+n+" ("+p+"%)  ·  Grade: "+g,cMode:m=>"Mode: "+m,cCh:c=>"Chapters covered: "+c,cDate:(d,id)=>"Date: "+d+"  ·  Certificate ID: "+id,
  cDis:"Free learning quiz. This certificate is not a professional or academic qualification.",cQR:"Scan to take the quiz",cName:"Your name",seal:["ACHIEVEMENT","PARTICIPATION"],sealT:"BOOK QUIZ",
@@ -438,7 +439,7 @@ hi:{
  chT:"मित्र की चुनौती",chTxt:(n,s)=>"आपके मित्र ने "+n+" प्रश्न भेजे हैं"+(s!=null?" और "+n+" में से "+s+" अंक पाए":"")+"। वही प्रश्न आज़माएँ।",chGo:"चुनौती स्वीकार करें",chal:"🤝 मित्र को चुनौती दें (वही प्रश्न)",
  chShare:(s,n,u)=>"मैंने पुस्तक “If a Banker Becomes a Doctor” पर इस क्विज़ में "+n+" में से "+s+" अंक पाए। क्या आप वही प्रश्न हल करके मुझे हरा सकते हैं? "+u,cmp:(f,y,n)=>"मित्र: "+f+"/"+n+" · आप: "+y+"/"+n,
  gT:"मेरे प्रमाणपत्र · केवल इसी फ़ोन में सहेजे",gNone:"अभी कोई प्रमाणपत्र नहीं। क्विज़ पूरा करके नाम लिखें।",del:"हटाएँ",delQ:"क्या यह प्रमाणपत्र इस फ़ोन से हटाएँ?",
- ft:"निःशुल्क शिक्षण क्विज़। लॉगिन नहीं। प्रगति केवल इसी फ़ोन में सहेजी जाती है।",dev:"क्विज़ विकासकर्ता: अनिल शर्मा, पूर्व महाप्रबंधक, सेंट्रल बैंक ऑफ़ इंडिया",upd:"अद्यतन: 27 दिसंबर 2026 · संस्करण 4.4",
+ ft:"निःशुल्क शिक्षण क्विज़। लॉगिन नहीं। प्रगति केवल इसी फ़ोन में सहेजी जाती है।",dev:"क्विज़ विकासकर्ता: अनिल शर्मा, पूर्व महाप्रबंधक, सेंट्रल बैंक ऑफ़ इंडिया",upd:"अद्यतन: 27 दिसंबर 2026 · संस्करण 4.5.2",
  cAch:"उपलब्धि प्रमाणपत्र",cPar:"भागीदारी प्रमाणपत्र",cThis:"प्रमाणित किया जाता है कि",cBody:"ने पुस्तक पर आधारित निःशुल्क शिक्षण क्विज़ पूरा किया",
  cScore:(s,n,p,g)=>"अंक: "+s+" / "+n+" ("+p+"%)  ·  श्रेणी: "+g,cMode:m=>"प्रकार: "+m,cCh:c=>"शामिल अध्याय: "+c,cDate:(d,id)=>"दिनांक: "+d+"  ·  प्रमाणपत्र क्रमांक: "+id,
  cDis:"निःशुल्क शिक्षण क्विज़। यह प्रमाणपत्र कोई व्यावसायिक या शैक्षणिक योग्यता नहीं है।",cQR:"क्विज़ खेलने के लिए स्कैन करें",cName:"आपका नाम",seal:["उपलब्धि","भागीदारी"],sealT:"पुस्तक क्विज़",
@@ -801,6 +802,8 @@ const X=[{
  c4:"मौसमी नकद बजट",c4o:"आरंभिक नकद",c4mo:"माह",c4f:"शुद्ध नकद प्रवाह",c4c:"संचयी नकद",c4p:"चरम घाटा",c4at:"माह के अंत में",c4ok:"इन महीनों में कोई घाटा नहीं",c4n:"सबसे गहरा संचयी घाटा ही चरम आवश्यकता है, स्वामी के मार्जिन से पहले।",
  c5:"टर्नओवर पद्धति (सांकेतिक)",c5s:"अनुमानित वार्षिक बिक्री",c5w:"कार्यशील पूँजी की आवश्यकता (25%)",c5m:"प्रवर्तक का मार्जिन (5%)",c5b:"बैंक वित्त कम से कम (20%)",c5n:"सांकेतिक और ऐतिहासिक अनुपात; पात्रता और सीमाएँ बैंक की वर्तमान नीति और आरबीआई निर्देशों के अनुसार होती हैं।"
 }];
+const FC=[{b:"💹 Financial Calculator (companion tool)",n:"Opens in a new tab; needs internet for its charts and file readers. Loan EMI and schedules, FD, RD and SIP, bank statement interest check, bank reconciliation and SHG grading. By Anil Sharma, Former General Manager, Central Bank of India."},{b:"💹 फाइनेंशियल कैलकुलेटर (सहायक टूल)",n:"नए टैब में खुलता है; इसके चार्ट और फ़ाइल-रीडर के लिए इंटरनेट चाहिए। ऋण ईएमआई और अनुसूची, एफडी, आरडी और एसआईपी, बैंक विवरण ब्याज जाँच, बैंक समाधान और एसएचजी ग्रेडिंग। निर्माता: अनिल शर्मा, पूर्व महाप्रबंधक, सेंट्रल बैंक ऑफ़ इंडिया।"}];
+function fcInit(){const f=FC[L?1:0];['','2'].forEach(k=>{$('fcLink'+k).textContent=f.b;$('fcNote'+k).textContent=f.n})}
 const xt=()=>X[L?1:0];
 const fmt=v=>{const r=Math.round(v*100+1e-6)/100;return String(r%1===0?r:r.toFixed(2).replace(/0$/,''))};
 /* ---------- Prescription Pad ---------- */
@@ -857,7 +860,7 @@ function renderLab(){const s=xt();$('labT').textContent=s.labT;$('labBack').text
  h+='<div class="card"><h2>'+s.c4+'</h2>'+sl('l4o',s.c4o,0,60,1,D.c4.o)+f+'<div id="l4r"></div><p class="sm">'+s.c4n+'</p></div>';
  h+='<div class="card"><h2>'+s.c5+'</h2>'+sl('l5a',s.c5s,0,500,5,D.c5.s)+'<div id="l5r"></div><p class="sm">'+s.c5n+'</p></div>';
  $('labBody').innerHTML=h;$('labBody').querySelectorAll('input[type=range]').forEach(i=>i.oninput=labCalc);labCalc()}
-$('labBtn').onclick=()=>{renderLab();show('lab')};$('labBack').onclick=()=>show('home');
+$('labBtn').onclick=()=>{renderLab();fcInit();show('lab')};$('labBack').onclick=()=>show('home');
 
 /* ---------- Balloons on a correct answer (v4.3) ---------- */
 const PRAISE=[["Excellent! 🎉","Well done! 👏","Correct! ⭐","Brilliant! 🌟","Spot on! 🎯"],["शाबाश! 🎉","बहुत बढ़िया! 👏","सही जवाब! ⭐","उत्कृष्ट! 🌟","एकदम सही! 🎯"]];
@@ -874,7 +877,7 @@ function balloons(){try{
   h.appendChild(b);setTimeout(()=>b.remove(),5000)}
 }catch(e){}}
 function fxLabel(){return (ST.get('fx',1)===0?(L?'🎈 सजावट: बंद':'🎈 Celebration: Off'):(L?'🎈 सजावट: चालू':'🎈 Celebration: On'))}
-function fxInit(){const b=$('fxBtn');if(!b)return;b.textContent=fxLabel();b.setAttribute('aria-pressed',ST.get('fx',1)!==0)}
+function fxInit(){fcInit();const b=$('fxBtn');if(!b)return;b.textContent=fxLabel();b.setAttribute('aria-pressed',ST.get('fx',1)!==0)}
 $('fxBtn').onclick=()=>{ST.set('fx',ST.get('fx',1)===0?1:0);fxInit()};
 /* v4.4 graphics: score ring, chapter map, book-vs-practical bars, 7-day activity */
 const GT=[{ring:["Correct","Wrong","Skipped"],map:"Chapter map (book questions)",mapK:["Not tried","Below 60%","60% or more"],bp:"Book vs Practical accuracy",bk:"Book",pr:"Practical",none:"not tried yet",wk:"Last 7 days: questions answered",today:"Today"},
@@ -959,7 +962,7 @@ $('fbBack').onclick=()=>{if(fbFrom==='play'&&qs.length){show('play')}else{show('
 let fbText='';
 $('fbMake').onclick=()=>{const s=t(),txt=$('fbMsg').value.trim(),qid=$('fbQ').value.trim();if(!txt){msg('fbMsgS',s.fbEmpty);return}
  const ty=[s.fbT1,s.fbT2,s.fbT3,s.fbT4][fbType],qq=qid&&QBY(+qid);
- fbText=s.fbHead+'\n'+ty+'\nApp: If a Banker Becomes a Doctor – Book Quiz (v4.4)\n'+(L?'Language: Hindi':'Language: English')+'\n'+(qid?'Question ID: '+qid+(qq?' (Chapter '+qq.ch+')':'')+'\n':'')+txt;
+ fbText=s.fbHead+'\n'+ty+'\nApp: If a Banker Becomes a Doctor – Book Quiz (v4.5.2)\n'+(L?'Language: Hindi':'Language: English')+'\n'+(qid?'Question ID: '+qid+(qq?' (Chapter '+qq.ch+')':'')+'\n':'')+txt;
  $('fbOut').textContent=fbText;$('fbOut').classList.remove('hide');$('fbRow').classList.remove('hide');msg('fbMsgS','')};
 $('fbShare').onclick=async()=>{try{if(navigator.share){await navigator.share({title:t().fbHead,text:fbText});return}}catch(e){if(e&&e.name==='AbortError')return}try{await navigator.clipboard.writeText(fbText);msg('fbMsgS',t().fbCopied)}catch(e){prompt(t().fbCopied,fbText)}};
 $('fbCopy').onclick=async()=>{try{await navigator.clipboard.writeText(fbText);msg('fbMsgS',t().fbCopied)}catch(e){prompt(t().fbCopied,fbText)}};

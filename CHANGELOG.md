@@ -1,5 +1,23 @@
 # Changelog
 
+## v4.5.2 (27 December 2026) — service worker cache `bdq-v4-10`
+- `financial-calculator.html` updated from v8.22 to **v8.23** after a calculation audit (see Financial_Calculator_Calculation_Audit.md):
+  - Recurring Deposit: each instalment now earns interest only for the months it is held in the quarter (was a full quarter for every instalment, overstating maturity by about 0.6%; e.g. ₹1,000 x 12 months at 7% now ₹12,462.41, was ₹12,534.27).
+  - FD simple interest for tenures in months: now uses months/12 (was 30.4368-day months, overstating by about 0.07%).
+  - Age calculator: month-end dates no longer give a negative day (31 Jan to 1 Mar now 1 month 1 day).
+- No quiz question, answer or calculation changed.
+
+
+## v4.5.1 (27 December 2026) — service worker cache `bdq-v4-9`
+- The Financial Calculator (your v8.22 file, unchanged) is now part of the repo as `financial-calculator.html`; the home-screen and Calculation Lab buttons open it from the same site instead of the old external link. It needs internet for Chart.js, SheetJS, PDF.js and Google Fonts, so it is not available offline. Its own saved data uses different storage names from the quiz.
+- No question, answer or calculation changed.
+
+
+## v4.5 (27 December 2026) — service worker cache `bdq-v4-8`
+- New: link to the companion "Financial Calculator" app (Loan/EMI, FD/RD/SIP, bank statement interest check, bank reconciliation, SHG grading) on the home screen and at the bottom of the Calculation Lab, English and Hindi. It opens in a new tab and needs internet; it is not copied into this app and not cached offline.
+- No question, answer or calculation changed.
+
+
 ## v4.4 (27 December 2026) — service worker cache `bdq-v4-7`
 - Result screen: score ring (green correct, red wrong, grey skipped) with a legend.
 - Dashboard: chapter map (35 coloured tiles: not tried, below 60%, 60% or more; book questions), Book vs Practical accuracy bars, and a 7-day activity chart of questions answered.

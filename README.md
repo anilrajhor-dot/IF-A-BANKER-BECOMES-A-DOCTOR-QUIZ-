@@ -10,7 +10,8 @@ Quiz developed by Anil Sharma, Former General Manager, Central Bank of India. No
 |---|---|
 | index.html | The whole app (questions, Hindi/English text, certificate, scorecard) |
 | manifest.json | Lets the app be installed on a phone |
-| sw.js | Offline support (cache name `bdq-v4-7`; change the number when you re-upload a big update) |
+| financial-calculator.html | Companion Financial Calculator (opened from the Lab and the home screen; needs internet) |
+| sw.js | Offline support (cache name `bdq-v4-10`; change the number when you re-upload a big update) |
 | icon-192.png, icon-512.png, icon-512-maskable.png, apple-touch-icon.png | App icons |
 | Banker_Doctor_Quiz_Hero.jpg | Home-screen image and share preview |
 
