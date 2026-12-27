@@ -1,5 +1,12 @@
 # Changelog
 
+## v4.2.1 (27 December 2026) — service worker cache `bdq-v4-4`
+- Case Studies: the "only/केवल" cue removed from 11 wrong options (options only; questions, answers and calculations unchanged).
+- Calculation Lab: drawing-power note added (before deducting unpaid stock creditors, as per bank policy; may overstate).
+- Dashboard strong/needs-improvement/chart labels and Revision "Previously completed" now say "book questions" (they count the 105 book questions only).
+- README cache name corrected; Practical PDF cover and review sheet dated 27 December 2026, Version 4.2.1.
+- No question, answer letter or calculation changed.
+
 ## v4.2 (27 December 2026) — service worker cache `bdq-v4-3`
 - Version number now shown in the footer ("Updated 27 December 2026 · Version 4.2"), in the feedback report header and in the PDFs.
 - New: Calculation Lab (sliders for MPBF Methods I and II, DSCR with a fall-in-cash test, drawing power, seasonal cash-budget peak, turnover method). Marked illustrative; real limits follow the bank's current policy and RBI instructions.
