@@ -1,5 +1,17 @@
 # Changelog
 
+## v5.0 (28 December 2026) — service worker cache `bdq-v5-0`
+Phase 1 of the "Interactive Learning and Analytical Platform" upgrade. No book question, Practical item, case, answer or explanation changed.
+- **Learning Studio** (new home button): 12 cards (Book Quiz, Practical Clinic, Analytical Thinking, Case Study and Decision Clinic, Chapter-wise Learning, Learning Intelligence Dashboard, Wrong Answer Notebook, Confidence Assessment, Revision and Mastery, Final Assessment, Trainer and Group Mode, About the Book), **Case of the Day**, role and level settings.
+- **Analytical Thinking Challenge**: 18 new supplementary items (6 Basic, 6 Advanced, 6 Expert), English and Hindi, each with an explanation of why the other options are weaker and a takeaway. Clearly labelled supplementary and awaiting K. K. Gupta's review. Roles only reorder them; nothing is locked.
+- **Confidence check** (Confident / Fairly confident / Unsure), optional and switchable; four groups: Strong understanding, Needs reinforcement, Possible misconception, Learning gap. Uncertainty is never penalised.
+- **Wrong Answer Notebook**: question, your answer, correct answer, explanation, confidence, wrong attempts; leaves after two correct answers; "Practise these" quiz.
+- **My Learning Intelligence Dashboard**: totals, accuracy, Book / Practical / Analytical / Decision scores, radar, confidence accuracy, chapter map, strong and weak chapters, trend, revision need, progress, print. Marked as measured on this device, not real-life competence.
+- **Backup, restore and reset** of all progress (JSON file, validated before restore).
+- **Trainer and Group Learning Mode**: large-text presentation with reveal-answer, no scoring, arrow-key navigation.
+- Language switch keeps the current question and feedback. New modes 19 (Analytical), 20 (Trainer), 21 (Notebook practice).
+- Deferred to later phases: full redesign of the home page into 12 cards, Final Exam variants, group quiz scoring, per-question enrichment for book questions (the book has one explanation per question), AI Case Discussion Assistant (design note only).
+
 ## v4.5.3 (27 December 2026) — service worker cache `bdq-v4-11`
 - `financial-calculator.html` v8.24: new "🔠 Figures" button next to Dark mode cycles Normal, Large and Extra large for the result figures, table figures and the simple-calculator display. The choice is remembered on the device and works in dark mode.
 - No quiz question, answer or calculation changed; no calculation changed in the calculator.
