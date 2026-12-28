@@ -1,5 +1,13 @@
 # Changelog
 
+## v5.3 (28 December 2026) — service worker cache `bdq-v5-3`
+- **Bug fix (Supplementary Question Bank):** in v5.2 the shortened correct answers of questions 4029–4035 had slipped one place, so each showed the next question's answer (for example, 4031 on product suitability showed "Validate the data…"). All seven now show their own answer again, in English and Hindi. Answer letters were not affected.
+- **Book references from the V70 book:** each of the 105 book questions now shows its book page after the answer (for example "Reference: Chapter 8 · The Right Dose… · book page 67"), and the Doctor's Prescription shown after a wrong Practical answer gives its page.
+- **Chapter titles:** the chapter list and the question screen now show each chapter's title as printed in the book's contents (English in both languages).
+- **Read aloud:** long answers and explanations are spoken in short parts, so phones no longer stop half-way through a long passage.
+- `Book_Quiz_Questions_and_Answers.pdf` rebuilt as Version 5.3 with chapter titles and a book page for every answer.
+- All 105 book questions and 35 Doctor's Prescriptions were checked against the V70 book: no answer or explanation changed. No Practical item, case step or Analytical item changed.
+
 ## v5.2 (28 December 2026) — service worker cache `bdq-v5-2`
 - **Bug fix:** the Analytical Thinking mode name was missing in v5.1 (it could show as "undefined" in results and history). Fixed and tested.
 - **Retention check (Day 1, Day 7, Day 30):** each question's first answer is remembered; after 1, 7 and 30 days it becomes due again. A reminder card in the Learning Studio and the dashboard counts what is due, and "Retention Check" (new mode 23) serves up to 10 due questions. Dashboard shows original accuracy, accuracy at each stage, kept / declined / improved counts and chapters to revise. Reminders are inside the app only; no notifications.
