@@ -1,5 +1,13 @@
 # Changelog
 
+## v5.2 (28 December 2026) — service worker cache `bdq-v5-2`
+- **Bug fix:** the Analytical Thinking mode name was missing in v5.1 (it could show as "undefined" in results and history). Fixed and tested.
+- **Retention check (Day 1, Day 7, Day 30):** each question's first answer is remembered; after 1, 7 and 30 days it becomes due again. A reminder card in the Learning Studio and the dashboard counts what is due, and "Retention Check" (new mode 23) serves up to 10 due questions. Dashboard shows original accuracy, accuracy at each stage, kept / declined / improved counts and chapters to revise. Reminders are inside the app only; no notifications.
+- **Group quiz and training report** (Trainer mode, new): pick a set, enter the number of participants, tap how many chose each option for each question, then get a report with group average, scores by area, chapter-wise results, learning gaps (under 50%) with the most common wrong answer, and Print. Stored separately (`bdq_grp`, `bdq_gpeople`) and never added to personal progress. Individual names are not collected.
+- **Case Clinic decision lens:** after each case-study answer, an expandable list of eight reflection prompts (problem, facts, missing information, alternatives, risks, consequences, prudent approach, lesson) with a note that many decisions have no single perfect answer. Generic prompts, not new case content.
+- **Supplementary bank wording:** the correct option was the longest in 35 of 40 questions. Correct options were shortened and some wrong options lengthened (meaning unchanged; English and Hindi). Now 14 of 40 in English.
+- No book question, Practical item, case step, answer or explanation changed.
+
 ## v5.1 (28 December 2026) — service worker cache `bdq-v5-1`
 - **Supplementary Question Bank**: the 40 questions from the supplied developer document (ids 4001–4040, source labels Q01–Q40 kept), English and Hindi, shown on the Analytical Thinking screen as a separate section with Easy / Medium / Advanced filters, Trainer mode set, dashboard bar and notebook support. Labelled supplementary, not book text.
   - Answer keys: the supplied document had 38 of 40 correct answers in position B. Option positions were shuffled once (now A 11, B 11, C 9, D 9); True/False items keep their order.

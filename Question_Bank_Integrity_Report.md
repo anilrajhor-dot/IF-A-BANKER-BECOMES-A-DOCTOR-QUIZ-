@@ -1,6 +1,8 @@
-# Supplementary Question Bank — integrity report (v5.1)
+# Supplementary Question Bank — integrity report (v5.2)
 
-40 questions, ids 4001–4040, source labels Q01–Q40. All have 4 distinct options in English and Hindi, a valid answer key, an explanation and a category. Answer positions: A 11, B 11, C 9, D 9.
+40 questions, ids 4001–4040, source labels Q01–Q40. All have 4 distinct options in English and Hindi, a valid key, an explanation and a category.
+Answer positions: A 11, B 11, C 9, D 9.
+Correct option is the unique longest in English: 14 of 40.
 
 | Id | Source | Level | Answer | Category |
 |---|---|---|---|---|
