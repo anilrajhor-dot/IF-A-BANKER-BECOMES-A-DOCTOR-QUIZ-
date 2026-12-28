@@ -1,5 +1,14 @@
 # Changelog
 
+## v5.1 (28 December 2026) — service worker cache `bdq-v5-1`
+- **Supplementary Question Bank**: the 40 questions from the supplied developer document (ids 4001–4040, source labels Q01–Q40 kept), English and Hindi, shown on the Analytical Thinking screen as a separate section with Easy / Medium / Advanced filters, Trainer mode set, dashboard bar and notebook support. Labelled supplementary, not book text.
+  - Answer keys: the supplied document had 38 of 40 correct answers in position B. Option positions were shuffled once (now A 11, B 11, C 9, D 9); True/False items keep their order.
+  - Q21 was multiple-select; the app supports single answers, so it was reworded to "Which does NOT, by itself, help…" (answer D) and is marked adapted.
+  - Hindi translations were written for this release and need a native-speaker check.
+- **Confidence analysis**: share of correct answers given confidently / with uncertainty, confident and uncertain errors, overconfidence and underconfidence rates, an earlier-vs-recent trend, and a one-line revision hint (needs 10 answers with a confidence choice).
+- **Bug fix (found by testing)**: corrupted or hand-edited browser storage (for example a damaged progress or history entry) stopped the app with a JavaScript error. Stored data is now type-checked and cleaned on start; invalid entries are ignored instead of crashing.
+- No book question, Practical item, case step, option, answer or explanation changed (checked against the source data files).
+
 ## v5.0 (28 December 2026) — service worker cache `bdq-v5-0`
 Phase 1 of the "Interactive Learning and Analytical Platform" upgrade. No book question, Practical item, case, answer or explanation changed.
 - **Learning Studio** (new home button): 12 cards (Book Quiz, Practical Clinic, Analytical Thinking, Case Study and Decision Clinic, Chapter-wise Learning, Learning Intelligence Dashboard, Wrong Answer Notebook, Confidence Assessment, Revision and Mastery, Final Assessment, Trainer and Group Mode, About the Book), **Case of the Day**, role and level settings.

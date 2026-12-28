@@ -11,11 +11,13 @@ Quiz developed by Anil Sharma, Former General Manager, Central Bank of India. No
 | index.html | The whole app (questions, Hindi/English text, certificate, scorecard) |
 | manifest.json | Lets the app be installed on a phone |
 | financial-calculator.html | Companion Financial Calculator (opened from the Lab and the home screen; needs internet) |
-| sw.js | Offline support (cache name `bdq-v4-11`; change the number when you re-upload a big update) |
+| sw.js | Offline support (cache name `bdq-v5-1`; change the number when you re-upload a big update) |
 | icon-192.png, icon-512.png, icon-512-maskable.png, apple-touch-icon.png | App icons |
 | Banker_Doctor_Quiz_Hero.jpg | Home-screen image and share preview |
 
 ## What is inside
+- v5.1: 40-question Supplementary Question Bank, confidence over/under-confidence analysis, storage hardening.
+- v5.0: Learning Studio with Analytical Thinking (18 supplementary items), confidence check, Wrong Answer Notebook, Learning Intelligence Dashboard, Case of the Day, Trainer mode, backup/restore.
 - 105 book questions (never changed by later updates).
 - 143 Practical Clinic situations, including calculation and leadership/empathy items. Written for the app from the book's lessons; **not book text**; awaiting author review.
 - 3 Case Studies (12 linked steps, counted separately from the 143): term loan, seasonal cash budget, a borrower in stress.
